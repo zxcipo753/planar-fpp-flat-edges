@@ -1,0 +1,1975 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9.05in,centering,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern,microtype}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{RGB}{24,65,96}
+\definecolor{accent}{RGB}{0,105,101}
+\definecolor{ochre}{RGB}{153,70,12}
+\hypersetup{pdftitle={Complete classification of flat edges of the planar first-passage percolation limit shape},
+ pdfauthor={Peiwei Wu and Qian Peng},
+ pdfsubject={Planar first-passage percolation, convexity and the oriented percolation cone},
+ pdfkeywords={first-passage percolation, time constant, limit shape, flat edges, strict convexity, oriented percolation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem*{example}{Example}
+\newcommand{\pc}{\vec p_c}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\law}{\mathcal L}
+\newcommand{\Cone}{\mathcal C}
+
+\DeclareMathOperator{\disp}{disp}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Flat edges in planar first-passage percolation}
+\fancyhead[R]{\small P. Wu and Q. Peng}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlist{topsep=4pt,itemsep=3pt,parsep=1pt,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.45em}
+\setlength{\belowcaptionskip}{0pt}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=4000
+\title{\vspace{-2.2em}\Large\bfseries Complete classification of flat edges of the planar\\[2pt]
+ first-passage percolation limit shape}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the boundary segments of the limit shape for independent,
+identically distributed nonnegative passage times on the square lattice.
+We assume subcritical mass at zero and a finite second moment for the
+minimum of four independent edge times. A nontrivial segment occurs exactly
+when the minimum possible time is positive and its mass exceeds the oriented
+bond threshold. All maximal segments then come from the oriented percolation
+cone and its reflections. In particular the ball is strictly convex at the
+oriented threshold. To rule out other segments we compare two constrained
+crossings. For a proposed face away from contact, a crossing of small
+excess over its supporting functional admits many local shortcuts after
+resampling, even when it uses only minimum edges. Comparing bounded
+prices turns this into a strict saving under dilation.
+\end{abstract}
+
+\section{Boundary segments of the limit shape}\label{intro}
+
+Suppose a passage time takes the two values $1$ and $2$. A north-east path
+of $n$ unit-time edges reaches the line $x_1+x_2=n$ as quickly as possible.
+When such paths percolate they produce a straight side of the limit shape.
+Could a second straight side, supported by a different line, arise from
+paths that sometimes travel backwards? This question persists even when
+one knows every point of contact with the unit diamond.
+
+Give the undirected nearest-neighbor edges of $\Z^2$ i.i.d.\ passage
+times $\tau_e$ of law $\nu$, finite and nonnegative almost surely. For
+a finite walk $\gamma$ write $\tau(\gamma)$ for its cost, counted with
+multiplicity, and let $T(x,y)$ be the infimum of the costs of walks from
+$x$ to $y$. Throughout, for independent copies $\tau_1,\ldots,\tau_4$,
+assume
+\[
+ Y=\min_{1\le i\le4}\tau_i,\qquad
+ \nu(\{0\})<\tfrac12,\qquad \E Y^2<\infty .
+\]
+Write $g(z)=\E T(0,z)$. The time constant
+$\mu(z)=\lim_{m\to\infty}g(mz)/m$ on $\Z^2$ extends to a norm on
+$\R^2$, with limit shape $B_\mu=\{z:\mu(z)\le1\}$
+\cite{CD,ADH}. Set
+\[
+ a=\inf\supp\nu,\qquad p=\nu(\{a\}),
+\]
+and let $\pc$ be the critical probability for oriented bond percolation
+with steps $(1,0),(0,1)$. For $p>\pc$ let $r_p$ be the limiting
+rightmost first coordinate divided by the level $x_1+x_2$, starting
+from the origin on survival of the oriented cluster of edges of time $a$.
+
+\begin{theorem}\label{main}
+The boundary of $B_\mu$ contains a nontrivial line segment if and only if
+$a>0$ and $p>\pc$. In that case the maximal segments are
+\[
+ \frac{1}{a}\big[(1-r_p,r_p),(r_p,1-r_p)\big]
+ \quad\text{and its images under coordinate sign changes}.
+\]
+Here $r_1=1$. In particular $B_\mu$ is strictly convex when $p=\pc$.
+\end{theorem}
+
+Equivalently, for linearly independent $x,y$, equality in
+$\mu(x+y)\le\mu(x)+\mu(y)$ holds precisely when the two vectors lie in
+the closed cone over a single one of the indicated segments. Indeed a
+supporting functional at $(x+y)/\mu(x+y)$ must then attain equality on
+both summands. The converse follows by linearity.
+
+\subsection{Contact, tangents and flat edges}
+Theorem~\ref{main} answers Questions~6 and~7 of Auffinger, Damron and
+Hanson \cite[\S2.5.1, p.~24]{ADH} in the plane, allowing for the
+normalization of a positive minimum. The first asks for exclusion of
+flat pieces outside the percolation cone. The second asks which laws can
+give any flat piece and where its endpoints must lie.
+
+For $a>0$ the deterministic inequality $\mu(z)\ge a|z|_1$ puts the ball
+inside the diamond of radius $1/a$. Durrett and Liggett \cite{DL}
+constructed the percolation flat edge. Marchand \cite{M} identified the
+diamond contact set, including the single point in each quadrant at
+criticality (see also \cite[Theorem~2.24]{ADH}). Auffinger and Damron \cite[Theorem~2.1]{AD} proved uniqueness
+of the tangent at the cone endpoints under a finite edge mean. In the
+moment class used here, Zhang and Yang \cite[Corollary~7]{ZY} obtain
+differentiability for nonconstant laws. A differentiable boundary may
+still contain a segment. Contact determines the face on the diamond line,
+and uniqueness of the tangent prevents another face through a contact
+point. A segment disjoint from the diamond requires a separate argument.
+
+OpenAI \cite[Part~II]{O} proved strict convexity for exponential weights.
+Shunia \cite[Theorem~1.1]{Sh} treats absolutely continuous laws with an
+exponential moment. Armstrong and Bou-Rabee \cite[Part~V, Theorem~11.1]{AB}
+prove strict convexity of the deterministic mean ball under the weaker
+moment assumption $\E Y<\infty$ when $p<1/2$. The curvature result of
+\cite[Theorem~A]{FC} gives uniform convexity and $C^{2,\gamma}$ regularity
+under the hypothesis
+\begin{equation*}
+ \E e^{b\tau_e}<\infty\ \text{for some } b>0,\qquad
+ \begin{cases}
+   \nu(\{0\})<1/2 & \text{if }a=0,\\
+   \nu(\{a\})<\pc & \text{if }a>0 .
+ \end{cases} \tag{U}
+\end{equation*}
+The accompanying challenge statement and its solution \cite{FC}
+both impose the strict threshold inequality. Thus even the law
+$\pc\delta_1+(1-\pc)\delta_2$ falls outside these strict-convexity
+hypotheses. Theorem~\ref{main} also covers supercritical minimum atoms
+and allows $\E\tau_e=\infty$.
+
+\subsection{The obstruction and the proof}
+Let $h\le\mu$ be linear with $h=1$ along a proposed face. Every
+displacement in the cone over the face has the same linear cost $h$.
+On a percolation face a directed path can realize that cost using only
+minimum edges. For every other proposed face we will prove that, for some
+$\Delta>0$ depending on the face,
+\begin{equation}\label{eq:1}
+ \max\{\mu(z)-h(z),\ \mu(z)-a|z|_1\}\ge\Delta |z|_\infty
+ \qquad(z\in\R^2).
+\end{equation}
+A long crossing with small excess over $h$ then has many pieces costing
+strictly more than the minimum price of a coordinate-shortest path between
+their endpoints. For instance, with times $1$ and $2$, a three-step
+detour of unit edges can cost more than the direct edge. In general we
+lower the times on a small rectangle to make a coordinate-shortest route competitive.
+The gain can come entirely from reducing the number of steps.
+
+Our argument uses the two families of paths, local prices and dilation
+of \cite[Part~II]{O} and \cite[Part~V]{AB}. The main change concerns
+the comparison of two routes in a thin band. The high-edge test of
+\cite[Part~V, \S9.1]{AB} needs expensive edges on long paths. We use
+the local shortcuts of \cite[\S\S2--4]{ZY} on a restricted event where
+the competing prices are bounded. On that event the chosen route has
+small excess, which leaves room for the shortcut in \emph{every}
+ordered pair constraint on backward displacement. Keeping the endpoint
+occurrences fixed permits a change of measure even at a tie.
+
+Section~\ref{contact} proves \eqref{eq:1}. Section~\ref{test} gives the
+comparison in a band, before constructing the paths to which it applies.
+Sections~\ref{passage} and~\ref{roads} supply passage estimates and local
+endpoint corrections. Section~\ref{links} obtains a strict saving for
+bounded prices. Sections~\ref{blocks} and~\ref{scale} carry that saving
+to actual paths at a larger scale, where iteration gives a contradiction.
+The appendix proves the required bound on link prices independently of
+the comparison in Section~\ref{test}.
+
+\paragraph{A uniform estimate.}
+By the time-constant and shape theorems
+\cite{CD}, as stated in \cite[Theorems~2.1 and~2.16]{ADH}, $\mu\le g$ on the lattice and
+$T(0,z)=\mu(z)+o(|z|_1)$ almost surely uniformly at infinity. For each
+fixed $C$ this implies the following estimate, also
+\cite[Lemma~2]{ZY}.
+\begin{equation}\label{eq:2}
+ \max_{x,y\in[-Cn,Cn]^2\cap\Z^2}|T(x,y)-\mu(y-x)|=o_{\Prob}(n).
+\end{equation}
+
+To see this, use a deterministic mesh of $O_C((1+\epsilon^{-1})^2)$ lattice sites
+approximating every point within $\epsilon n+2$. The rooted estimate, with error
+$o_{\Prob}(n)$ on the whole box, holds at all mesh sites by translation and a finite
+union bound at fixed $\epsilon$. If $w$ is a mesh point near $x$, the error at $(x,y)$ is
+bounded by the two rooted errors at $(w,x)$ and $(w,y)$ plus $2\mu(w-x)$, by the two
+triangle inequalities. Now let $\epsilon$ decrease to zero.
+
+\section{Contact and uniqueness of the supporting line}\label{contact}
+
+If $p=1$, then $a>0$, $\mu=a|\cdot|_1$ and $r_1=1$. The four sides of this diamond give
+the assertion. Henceforth $p<1$. When $a=0$, the second entry of the maximum
+in~\eqref{eq:1} is a norm, so the required gap is automatic. In the contact argument
+assume $a>0$ and divide the weights by $a$. Write $\nu,\mu$ for the scaled law and norm
+until the end of the argument. In these units $B_\mu$ lies in $|x|_1\le1$. We include the
+details to allow a single edge to have infinite mean.
+
+\subsection{Contact with the diamond}
+
+In Bernoulli oriented bond percolation at parameter $q>0$, let $R_k$ be the largest first
+coordinate at level $k$ reached from the half-line $\{(-j,j):j\ge0\}$. Use the classical
+edge-speed facts \cite[\S3, pp.~1004--1007, and \S9, pp.~1025--1026]{D}. In this
+normalization
+\[
+ r_q=\inf_{k\ge1} k^{-1}\E_q R_k
+\]
+is less than $1/2$ for $q<\pc$ (possibly $-\infty$), equals $1/2$ at criticality and is
+greater than $1/2$ for $q>\pc$. On survival from one site the two extremal fractions
+converge to $r_q,1-r_q$.
+
+Durrett's space coordinate at level $k$ is $2x_1-k$. Also $r_q\le\E_q R_1\le q$, since
+only the east bond from the origin can give $R_1=1$.
+
+Suppose $v=(x,1-x)$, $0\le x\le1$, has $\mu(v)=1$. For any $p<q<1$, choose $\epsilon>0$
+with $\nu([1,1+\epsilon])\le q$ and independently complete these light edges to
+Bernoulli-$q$ open edges. Then for each fixed $k$,
+\begin{equation}\label{eq:3}
+ \E_q R_k\ \ge\ k\max(x,1-x).
+\end{equation}
+
+We use the fixed-height slabs of \cite[Lemma~6]{ZY}. Take $N=mk$ and a path to $(\lfloor
+Nx\rfloor,N-\lfloor Nx\rfloor)$ with cost within one of optimal. Its cost is $N+o(N)$
+almost surely. Cut at first visits to successive levels $ik$. Call a part a failure
+unless it is directed and open. Each failure spends at least $\min(2,\epsilon)$ above
+$k$. Thus $o(m)$ parts fail. Their total length including the end remainder is at most
+$k$ times the failure count plus the excess over $N$, hence is $o(m)$.
+
+Prescribe in advance the failure indices and their lengths. At each failure add its
+length to the current upper bound on the first coordinate. At other steps start a full
+half-line ending at the bound and use its rightmost descendant. This dominates all paths
+with this prescription. The tested increments are independent copies of $R_k$ for this
+fixed prescription, since only successive fresh slabs are inspected. We calculate this
+law before asking whether the prescription is realized. Even if the failed parts revisit
+tested slabs, the recursion ignores the edges of the failed parts.
+
+For fixed $k$, $R_k\le k$ and its negative tail is bounded geometrically by disjoint
+straight east trials. The probability that a sum of $j\le m$ tests exceeds
+$j\E_qR_k+\lambda m$ is at most $e^{-c_\lambda m}$ by the exponential Markov inequality.
+Indeed, for small $t>0$, $\log\E_q e^{t(R_k-\E_qR_k)}\le t\lambda/2$. The number of
+prescriptions with count and total length at most $\delta m$ is at most
+\[
+ \sum_{i\le\delta m}\binom mi\binom{\lfloor\delta m\rfloor+i}{i}
+ \le (m+1)\exp\big(m[\delta\log(e/\delta)+2\delta\log 2]\big).
+\]
+
+First choose $\delta$ small, then apply the union bound and Borel--Cantelli. The end
+remainder changes the coordinate by $o(m)$. Letting $\lambda\downarrow0$ and repeating
+the argument with interchanged axes proves~\eqref{eq:3}.
+
+If $p=0$, taking $k=1$ and $q<1/2$ in~\eqref{eq:3} contradicts $\E_q R_1\le q$. For
+$0<p<1$ we may let $q\downarrow p$ in~\eqref{eq:3} at \emph{fixed} $k$. Indeed, in the
+monotone coupling only finitely many origins could beat the maximum at $p$. The
+indicators of the relevant finitely many bonds stabilize from above, and the integrable
+variable $(R_k(p))_-$ dominates all negative parts for $q\ge p$. Thus
+\begin{equation}\label{eq:4}
+ \E_p R_k\ge k\max(x,1-x) \quad(k\ge1,\ 0<p<1).
+\end{equation}
+
+Taking the infimum over $k$ gives $\max(x,1-x)\le r_p$, ruling out contact in the
+subcritical case. This proves the outer inclusion in the contact description of
+Durrett--Liggett and Marchand \cite{DL,M}. For $p>\pc$, on survival, directed paths of
+cost $k$ to both extreme sites and the uniform rooted shape theorem give contact at both
+limits. The limit norm is deterministic, so positive probability of survival suffices.
+Convexity supplies the full interval.
+
+At $p=\pc$, choose $D>1$ with $\nu([1,D])>p$. Complete the minimum edges to density
+$q\in(p,\nu([1,D]))$ by retaining each edge in $(1,D]$ independently with probability
+$(q-p)/\nu((1,D])$. Conditional on the resulting indicators, each open edge has
+conditional mean at most $1+(D-1)(q-p)/q$. On the event of directed survival, choose an
+open directed path of length $k$ from the origin using the indicators only. Its
+conditional expected cost has this same bound times $k$. Dividing by $k$, the liminf of
+its cost is at least $\mu(1/2,1/2)$ by the rooted theorem and symmetry and convexity on
+$x_1+x_2=1$. Conditional Fatou on the positive-probability survival event at this fixed
+$q$ gives
+\[
+ 1\le\mu(1/2,1/2)\le1+(D-1)(q-p)/q .
+\]
+Now let $q\downarrow p$. This proves contact at the midpoint. Equation~\eqref{eq:4}
+excludes every other point in this quadrant.
+
+\subsection{The support at a contact point}
+
+At a contact $v=(x,1-x)$ we have $0<p<1$. Suppose $f$ is linear, $f\le\mu$, $f(v)=1$, and
+$f$ differs from the coordinate sum. Exchange axes if needed to have $c=f(1,-1)>0$. Then
+\[
+ f(z)=z_1+z_2+c\{z_1-x(z_1+z_2)\}.
+\]
+
+We use the bypass of Auffinger and Damron \cite[\S3]{AD} at density $p$ itself.
+Equation~\eqref{eq:4} lets us work even at criticality without assuming critical
+survival. Start from the half-line above and use blocks of $A$ levels, with integer
+$A>\max(2,2/c)$. Always keep the ordinary directed descendants of the previous set. At
+the rightmost site $z$ of this previous set, of first coordinate $u$, test the following
+pattern in the next slab.
+
+\begin{itemize}
+\item Require the three-step detour east, south, east from $z$ and every bond in the
+forward cone of depth $A-1$ from its end to be open.
+\item Require the north edge from $z$, both outgoing edges from $z+(1,0)$ and both
+outgoing edges from $z+(-j,j)$ for $1\le j\le A-2$ to be closed.
+\end{itemize}
+
+The reversed south step uses the north bond from $z+(1,-1)$, and the cone starts one
+level up at first coordinate $u+2$. Thus the requirements are compatible and have fixed
+probability $\rho>0$. On success also keep the $A$ top sites of first coordinates
+$u+2,\ldots,u+A+1$, reached in $A+2$ minimum steps. On this event ordinary descendants
+have first coordinate at most $u+1$. Growth from $z$ stops by the second step and every
+other surviving start is at or to the left of $u-A+1$. All sets at finite stages are
+infinite almost surely by straight-path trials. In $m$ blocks let $K$ count successes and
+$X$ be the final rightmost site. Then
+\[
+ \E K=m\rho,\qquad
+ \E X_1\ge\E_pR_{Am}+Am\rho.
+\]
+
+For the second inequality compare the processes allowing detours through block $i$ and
+through block $i-1$, with ordinary propagation thereafter. Given the common history and a
+successful slab, let $H$ denote the ordinary top set and $I$ the additional interval.
+Write $M(H)$ for the future maximum from $H$ after the remaining ordinary steps. The gain
+is $(M(I)-M(H))_+$, interpreted as zero if the new seeds die. This decreases pointwise
+when $H$ is enlarged to the half-line ending at $u+1$. Adding $I$ translates that
+half-line by $A$, giving mean gain $A$ in the independent future. This compares
+consecutive processes with no further bypasses in either one. All unconditional maxima
+are integrable by comparison with $R_{Am}$ and $(A+2)m$. Summing gives the claim.
+
+By~\eqref{eq:4}, $\E f(X)\ge Am(1+c\rho)$. There is a minimum-edge walk to $X$ from some
+$w=(-j,j)$ of length at most $Am+2K$. When $f(X)>0$, the formula for $f$ bounds $X_1$
+below by $-C m$, so both $w,X$ are in a fixed multiple of the $m$-box. As
+$f(w)\le0$,~\eqref{eq:2} yields
+\[
+ (f(X)-Am-2K)_+=o_{\Prob}(m).
+\]
+
+The left side is bounded by a deterministic multiple of $m$, giving the same estimate in
+mean. It follows that $Ac\rho\le 2\rho$, a contradiction. This proves uniqueness of
+support at contact without requiring any mean on a single edge.
+
+\subsection{Reduction to a face separated from contact}
+Restore the original units. For a nonconstant law, take a linear support $h\le\mu$ such
+that $B_\mu\cap\{h=1\}$ is a nontrivial segment $[P,Q]$. The segment is maximal on its
+line. Its endpoints are extreme and linearly independent, and
+\[
+ \Cone=\{\mu=h\}=\R_+P+\R_+Q .
+\]
+
+If a nonzero direction of $\Cone$ has $\mu(z)=a|z|_1$, then $a>0$. Since $r_p\le p<1$,
+the contact lies off the axes. Uniqueness forces $h$ to be the corresponding signed
+coordinate sum times $a$. Its entire face has just been determined. In every remaining
+case the two nonnegative terms of~\eqref{eq:1} have no common zero on $|z|_\infty=1$, so
+compactness proves~\eqref{eq:1}. The rest of the proof excludes such a face.
+
+\section{A local test for crossings in a thin band}\label{test}
+
+Fix a putative face satisfying~\eqref{eq:1}. We need to compare minimum costs in two
+parallel bands while retaining the attachment points of a selected crossing. We first
+find candidate shortcuts, then check the geometric constraints on each replacement
+separately. Costs throughout this section are in the original time units.
+
+\subsection{Many possible changes on a path of small excess}\label{many}
+
+\begin{lemma}\label{pieces}
+In lattice units fix $c_0>0$ and a bounded starting window dilated by $n$. There are a
+fixed integer $\ell$, numbers $\epsilon_0,c_1>0$, and a level $b>a$ with
+$p_b=\nu([0,b])>0$ having the following property. Except on an event of probability
+$o(1)$, every simple path $\gamma$ starting in the window with displacement $z$
+satisfying
+\begin{equation}\label{eq:5}
+ |z|_\infty\ge c_0 n,\qquad \tau(\gamma)-h(z)\le\epsilon_0 n
+\end{equation}
+has at least $c_1n$ distinct tiles containing starts of subpaths of displacement $w$ with
+\begin{equation}\label{eq:6}
+ |w|_\infty=\ell,\qquad \tau(\text{subpath})\ge b|w|_1+1 .
+\end{equation}
+
+The tiles are $\Lambda_i=\ell i+\{0,\ldots,\ell-1\}^2$. Each indicated subpath and the
+entire coordinate rectangle of its endpoints are in
+$\Lambda_i^+=\Lambda_i+\{-\ell,\ldots,\ell\}^2$.
+\end{lemma}
+
+\begin{proof}
+We adapt the counting argument of \cite[Lemmas~3 and~5]{ZY}. Cut at successive first
+exits to sup distance $\ell$ from the last cut. For any fixed $\eta>0$, call a full piece
+bad if it costs at most $\mu(w)-\eta \ell$. In any given tile the event of a bad piece
+confined to its enlargement has probability $u_{\ell}\to0$ by~\eqref{eq:2}. For a fixed
+initial tile, the probability of a simple path with $m$ full pieces of which at least
+$\delta m$ are bad is at most
+\[
+ (18 u_{\ell}^\delta)^m .
+\]
+
+There are at most $9^m$ itineraries and $2^m$ index choices. A simple path gives
+edge-disjoint witnesses, even in repeated tiles. The van den Berg--Kesten inequality
+\cite{BK} for increasing events applies by generating weights from independent uniforms.
+Round each uniform down to a dyadic grid of fixed precision, apply the lower quantile
+(with value $a$ at zero) and complement each bit so that cheap events are increasing in
+the complemented bits. The path edges certify the rounded test. Iterated disjoint
+occurrence is certified by the union of the disjoint sets of bits. At increasing
+precision the weights increase to the given weights almost surely. The non-strict tests
+decrease to the exact ones, since each tile allows only finitely many simple paths. This
+also treats ties at atoms.
+
+Write $H=\max_{|z|_\infty=1}|h(z)|$. Take $\eta<\Delta/16$, $0<\delta<1/8$ with
+$H\delta<\Delta/16$, then $\ell$ large with $18u_{\ell}^\delta<1/2$ and $\Delta
+\ell/2\ge1$. Sum over $O(n^2)$ starts and $m\ge c_0 n/\ell-1$. On the complement of this
+exception, the number $J$ of good full pieces with $\mu(w)-h(w)\ge\Delta \ell$ satisfies
+\[
+ \Delta \ell J \le \epsilon_0 n+\eta \ell m+H\ell(\delta m+1).
+\]
+
+Indeed, good pieces lose at most $\eta \ell$ from their norm, and all other pieces
+including the remainder have excess at least $-H\ell$. For $\epsilon_0<c_0\Delta/32$ and
+large $n$ we have $n/(\ell m)\le 2/c_0$. Division by $\Delta \ell m$ bounds $J/m$ by
+$3/16+o(1)<1/4$. More than half of the pieces therefore have cost at least
+$a|w|_1+(\Delta-\eta)\ell$ by~\eqref{eq:1}. Set $b=a+\Delta/8$ and use $|w|_1\le2\ell$.
+This proves~\eqref{eq:6}, and at most $\ell^2$ pieces start in a given tile by
+simplicity.
+\end{proof}
+
+\begin{example}
+Under a two-point law on $\{1,b_1\}$, $b_1>1$, the excess of a piece over $|w|_1$ is
+$(b_1-1)$ times the number of heavy steps plus twice the number of steps against the net
+coordinate signs (choose either sign for a zero coordinate). The estimate above charges
+both sources of excess. For $b_1>3$, for example, a three-step detour of unit edges beats
+the single heavy edge joining its endpoints. Lowering that edge to one saves two units
+without changing a single edge of the old detour.
+\end{example}
+
+\subsection{Which changes preserve admissibility?}\label{band}
+
+Now divide positions by $n$. Let $v,w$ lie in $\Cone$ near $P,Q$, respectively. The same
+construction will be used with the two roles exchanged. For $0<s<1/10$ put
+\[
+ \begin{gathered}
+  A=v+sw,\quad B=w+sv,\quad d=1-s^2,\\
+z=\xi_1 A+\xi_2 B=u v+y B,\quad u=d\xi_1,\quad y=s\xi_1+\xi_2 .
+ \end{gathered}
+\]
+
+All coordinate conversions are uniformly bounded in sufficiently small fixed closed
+neighborhoods of the endpoints. Constants allowed to depend on the face also absorb these
+bounds. Write $\lambda_n=1-1/(2n^2)$ and
+\[
+ Q_n(\gamma)=\tau(\gamma)-n\lambda_n h(\disp\gamma).
+\]
+
+Here $\disp\gamma$ denotes the scaled displacement of $\gamma$. Consider a crossing
+between walls near $\xi_1=0,1$, starting within $s/100$ of the first abscissa and ending
+within $s/100$ of the second, and subject to the constraints
+\begin{equation}\label{eq:7}
+ \begin{gathered}
+  |y-y_0|\le s/50,\qquad -s/20\le u\le d+s/20,\\
+u(t')\ge u(t)-s/20\quad(t\le t').
+ \end{gathered}
+\end{equation}
+
+The parameter $t$ records traversal order and $y_0=7s/16$. The last constraint limits the
+drop from \emph{any} earlier abscissa. We use whole bonds in the closed strip. The
+central input set $S$ consists of bonds with both ends in
+\begin{equation}\label{eq:8}
+ 1/8\le\xi_1\le1/4,\qquad |y-y_0|\le s/40 .
+\end{equation}
+
+\begin{lemma}\label{bandlemma}
+Fix $s$ and take $v,w$ sufficiently close to $P,Q$, respectively. For any deterministic
+$\epsilon_n\downarrow0$, with probability tending to one every simple crossing
+satisfying~\eqref{eq:7} and $Q_n(\gamma)\le\epsilon_n n$ has at least $c_1n$ distinct
+enlarged tiles with all their internal bonds in $S$ on each of which lowering the times
+to at most $b$ permits a saving of at least one. The replacements have the same endpoint
+occurrences and obey~\eqref{eq:7}. The constants in this count can be fixed before $s$ is
+chosen.
+\end{lemma}
+
+\begin{proof}
+Estimate~\eqref{eq:2} implies, with an error $o_{\Prob}(n)$ uniform on a fixed box, that
+every subwalk between vertices has cost at least $n\mu(z)-o_{\Prob}(n)$ for its scaled
+displacement $z$. Split into prefix, subwalk and suffix. Since $\mu-h\ge0$, the middle
+subwalk has both excess over $nh$ at most $o_{\Prob}(n)$ and $(\mu-h)(z)=o_{\Prob}(1)$
+uniformly under the allowance. The tilt contributes only $O(1/n)$ on the whole crossing.
+
+In particular every such displacement has $u(z)>-s/40$ with high probability. To see the
+strict margin, at $v=P,w=Q$ membership in $\Cone$ implies $y\ge0$ and $u+sy\ge0$. With
+$|y|\le s/25$ this excludes $u\le-s/40$. Compactness gives a positive lower bound for
+$\mu-h$ on the forbidden displacements in the bounded box, persisting for close enough
+$v,w$ at fixed $s$. Linearity extends the weak vertex bound to points on edges, including
+the triangular domain of ordered pairs on a single edge.
+
+Between the last visit to $\xi_1=5/32$ before the first visit to $7/32$ and that first
+visit, trim incomplete end edges. The displacement in lattice units has sup norm at least
+$c_0 n$ with $c_0>0$ uniform before choosing $s$. This part satisfies~\eqref{eq:5} with
+high probability, and its full $O(\ell/n)$ neighborhood is inside~\eqref{eq:8} for large
+$n$. Apply Lemma~\ref{pieces} in the original lattice units.
+
+For each selected tile separately, replace the indicated piece by a coordinate-monotone
+shortest walk. The new cost is at most $b|w|_1$, so~\eqref{eq:6} saves at least one unit.
+To stay inside the transverse interval, if its start is in the upper half, take steps
+with nonpositive $y$-increment first, then the positive ones. In the lower half reverse
+the grouping. The total $y$ variation is $O(\ell/n)$, less than half the band width. This
+proves containment even for contact with the band boundary.
+
+Every new $u$ value differs from that at the start of the replaced piece by $O(\ell/n)$.
+Collapsing that piece to its start for comparisons with the unchanged walk shows that the
+new drawdown is at most $s/40+O(\ell/n)<s/20$. Its longitudinal position stays strictly
+inside the end bounds. For two new points compare both to that same start. For one new
+point and one old point use the original ordered pair consisting of the start and the old
+point in their traversal order. Thus~\eqref{eq:7} is preserved. Loop erasure, if
+required, keeps all the constraints. The two endpoint occurrences are unchanged.
+\end{proof}
+
+\subsection{Comparison of two prices, including ties}\label{prices}
+
+The subscripts on $L_-$ and $L_+$ refer to the positions of the two bands, irrespective
+of the order of the prices.
+
+\begin{proposition}[Separation of the two prices]\label{separate}
+Use the geometry of Lemma~\ref{bandlemma}. Suppose $L_+$ is fixed conditional on all
+inputs outside $S$. Let $L_-$ be the minimum of $Q_n$ plus endpoint charges over
+crossings satisfying~\eqref{eq:7}. Both the permitted endpoint labels and their charges
+are fixed by that exterior. Conditional on the exterior the bonds in $S$ have product
+law. For fixed $T>0$ and deterministic $\beta=\beta_n>0$, assume the minimizing crossing
+$\gamma$ can be chosen simple, and on $|L_-|\le T\beta$ its own $Q_n$ has upper bound
+$o_{\Prob}(n)$, in the sense that
+\begin{equation}\label{eq:9}
+ \Prob\{|L_-|\le T\beta,\ Q_n(\gamma)>\epsilon n\}\longrightarrow0
+ \quad\text{for each }\epsilon>0.
+\end{equation}
+
+Then
+\begin{equation}\label{eq:10}
+ \Prob\{|L_-|\le T\beta,\ |L_+-L_-|\le16\}
+ \le C_*\sqrt{s}+o(1).
+\end{equation}
+The constant $C_*$ is independent of $s,T$ and the final rational directions, and the
+error is uniform over any class for which~\eqref{eq:9} is uniform.
+\end{proposition}
+
+\begin{proof}
+By a diagonal choice of a deterministic tolerance decreasing to zero,
+Lemma~\ref{bandlemma} applies on this bounded-price event up to an error of probability
+$o(1)$. This is an estimate on the joint event, before conditioning on any particular
+exterior.
+
+Use the test $F=\min(33,(L_++16-L_-)_+)$. Apply each of the following changes separately
+to the original configuration. For every deterministic enlarged tile whose internal bond
+set $I$ is in $S$, keep times at most $b$ and redraw each larger time independently from
+$\nu$ conditional on $[0,b]$. All times weakly decrease. The resulting test $F_I$ is at
+least $F$. On
+\[
+ |L_-|\le T\beta,\qquad |L_+-L_-|\le16
+\]
+outside the exceptional event, at least $c_1n$ separate changes yield $F_I-F\ge1$. The
+old chosen minimizer, modified in just one piece, remains a competitor with exactly the
+same additional costs. The original test lies in $[0,32]$, leaving at least one unit up
+to its cap, even at a tie.
+
+On each bond the mixture of retained and redrawn values has exactly the law conditional
+on $[0,b]$. Thus the new product density on $I$ is $D_I=p_b^{-|I|}\ind_{\{\tau_e\le b\
+\forall e\in I\}}$. Hence, summing over the deterministic family of all eligible tiles,
+\[
+ \sum_I\E(F_I-F)=\E\left[F\sum_I(D_I-1)\right].
+\]
+
+There are at most $C_{\ell}(sn^2+n+1)$ terms by area and perimeter. The centered
+densities have second moments $p_b^{-|I|}-1$, bounded in terms of $\ell,p_b$. They are
+independent within each of the nine residue classes of tile indices modulo three. Thus
+the absolute value of the right-hand side is at most $C_{\ell,p_b}\sqrt{sn^2+n+1}$ by
+Cauchy--Schwarz. The left-hand side is at least $c_1n$ times the probability of the joint
+event above, less $o(n)$. Dividing by $c_1n$ gives~\eqref{eq:10}.
+
+All expectations above were taken over the full deterministic family of possible changes,
+so the selection of witnesses by a minimizer creates no independence requirement. If
+$p_b=1$ the change is the identity, and the certified saving itself excludes a minimizing
+crossing on the good event.
+\end{proof}
+
+Proposition~\ref{separate} replaces the single-high-edge test in \cite[Part~V, \S9.1]{AB}.
+
+\section{Passage estimates for the original weights}\label{passage}
+
+We will need integrable local paths close in mean to the unrestricted optimum, and a
+simultaneous lower bound on all short trips. The latter controls endpoints chosen from
+the observations. We give the estimates in lattice units, following the capped-path
+construction of \cite[Part~V, \S\S2 and~11]{AB}. Constants $C,c$ may change from line to
+line.
+
+\paragraph{Cheap long paths.}
+
+There exist $\alpha,c>0$ such that the probability of a simple walk starting at a given
+point with length $j\ge m$ and cost at most $\alpha j$ is at most $Ce^{-cm}$. Indeed,
+choose $b_0>0$ with $\nu([0,b_0])<1/2$. Apply the shape theorem to $\ind_{\{\tau>b_0\}}$.
+In the tiles of Section~\ref{many} the probability of a zero-indicator crossing to
+distance $k$ tends to zero as the tile size $k$ increases, by~\eqref{eq:2} for that law.
+Fix $k$ sufficiently large. A path with $m'$ full exits and fewer than $m'/2$ positive
+edges has at least half its exits zero. The same itinerary bound as in Section~\ref{many}
+applies. To relate the count directly to $j$, observe that a simple path has at most
+$(2k+1)^2$ vertices per exit piece including the last. Thus $m'\ge (j+1)/(2k+1)^2-1$. For
+a cheap walk the number of positive indicators is at most $\alpha j/b_0$. Choose $\alpha$
+small and sum the geometric bound. When $a>0$ we may take $b_0<a$, regardless of the size
+of $p$.
+
+\begin{lemma}\label{passest}
+For $R=|z|_1\ge1$ there is a simple walk from $0$ to $z$, chosen by a
+translation-equivariant rule in relative coordinates, with deterministic upper bounds on
+length and input radius, both at most $K_0 R$. Uniformly at radius $R$, its cost $C_z$
+satisfies
+\begin{equation}\label{eq:11}
+ \begin{gathered}
+  0\le\E C_z-g(z)=o(1),\qquad \E|C_z-g(z)|=o(R),\\
+ \Prob\{T(0,z)<g(z)-C R^{7/8}\}\le Ce^{-cR^{1/4}}.
+ \end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $W_e$ be the cost of the best of four edge-disjoint routes across a bond. For
+$0\to(1,0)$ take the bond, the two length-three detours, and the route through
+$(-1,0),(-1,2),(2,2),(2,0)$ in that order by straight segments. Their lengths are at most
+nine. Thus
+\[
+ \Prob(W_e>t)\le 9^4\Prob(Y>t/9).
+\]
+
+Write $w_0=\E W_e$. Then $g(z)\le w_0 R$, by concatenation along a shortest lattice word,
+and subadditivity gives $|g(x)-g(y)|\le w_0|x-y|_1$. The directional mean limits and a
+finite rational mesh give $g(z)-\mu(z)=o(R)$ uniformly.
+
+Choose an integer $k\ge10$ with $\alpha k>w_0+1$. Let $M=R^{1/4}$, and let $G$ be the
+minimum over simple paths of length at most $kR$ with times capped at $M$. The four-route
+comparison uses at most $9R$ steps after erasing loops and gives $\E G\le w_0 R$, while
+$G\le MR$. We use
+\begin{equation}\label{eq:12}
+ \Prob(|G-\E G|>t)\le
+ 2\exp\{-c t^2/(kRM^2+Mt)\}.
+\end{equation}
+
+For completeness let $G_e$ set the weight at $e$ to $M$. Then $0\le G_e-G\le M$ and
+$\sum_e(G_e-G)^2\le kRM^2$ by one fixed minimizing path. Entropy tensorization for the
+finite product and the one-coordinate comparison with $e^{\lambda G_e}$ give
+\[
+ \begin{aligned}
+  \Ent(e^{\lambda G})
+&\le\E\left[e^{\lambda G}\sum_e\big(e^{\lambda(G_e-G)}-1-\lambda(G_e-G)\big)\right]\\
+&\le \tfrac12\lambda^2 e^{(\lambda M)_+} kRM^2\,\E e^{\lambda G}.
+ \end{aligned}
+\]
+
+Here $\Ent(Z)=\E[Z\log Z]-(\E Z)\log(\E Z)$. The first bound follows from
+$\Ent_e(Z)\le\E_e[Z\log(Z/u)-Z+u]$ with $u=e^{\lambda G_e}$, and tensorization follows by
+conditioning and convexity of entropy. Integrate the derivative of $\lambda^{-1}\log\E
+e^{\pm\lambda G}$ for $0<\lambda\le1/M$ and use exponential Markov with $\lambda$ a small
+constant times $\min(t/(kRM^2),1/M)$. This gives~\eqref{eq:12}.
+
+On $\{T<G\}$ there is a cheaper simple path longer than $kR$. Either $G>\alpha kR$ or the
+cheap long walk event occurs. Thus $\Prob(T<G)\le Ce^{-cR^{1/2}}$ and $\E(G-T)_+=o(1)$.
+
+Convert a minimizing word for $G$ to raw times as follows. Flag the original traversals
+and process the first surviving flagged traversal with weight above $M$, charging each
+replacement at raw cost. If a fixed endpoint of the bond is within sup distance 65 of a
+terminal, use its four-route replacement. Otherwise take the cheapest of the 64 square
+perimeters centered at that endpoint with radii 2 through 65. Replace the part between
+its last visit before the traversal and its first visit after by an arc of the perimeter.
+Both terminals are outside and the removed cost at the current prices is at least $M$.
+This operation also works if earlier replacements are partly erased. Each step eliminates
+an original bond and introduces at most 520 new steps. Finally erase loops. This bounds
+both the length and the input radius by a deterministic multiple of $R$, since there are
+at most $kR$ repairs.
+
+The total increase is at most the sum, over possible original bonds, of $(W_e-M)_+$ near
+the terminals and $(S_e-M)_+$ elsewhere, where $S_e$ is the least perimeter cost. There
+are $O(1)$ near bonds and $O(R^2)$ others. Since $\Prob(\tau>t)^4=\Prob(Y>t)\le \E Y/t$,
+disjointness of the perimeters gives $\Prob(S_e>t)\le Ct^{-16}$ for $t\ge1$. The expected
+increase is bounded by
+\[
+ C\E(W_e-M)_+ + CR^2 M^{-15}=o(1).
+\]
+
+The repaired cost is between $T$ and $G$ plus the total charge. Together with
+$\E(G-T)_+=o(1)$ this proves the first bound in~\eqref{eq:11} and $|\E G-g(z)|=o(1)$. The
+lower tail follows from~\eqref{eq:12} and the estimate on $\{T<G\}$. Integrating using
+$0\le T$ and $g(z)\le w_0R$ gives $\E(g(z)-T)_+=o(R)$, proving the remaining assertion
+of~\eqref{eq:11}.
+\end{proof}
+
+\paragraph{Deficits in a box.}
+
+Put $\xi=9/10$. In every fixed multiple of the $n$-box, the probability that some vertex
+pair violates $T(x,y)\ge\mu(y-x)-n^\xi$ decays faster than any power of $n$. For
+distances at most $c n^\xi$ use nonnegativity, and for the other $O(n^4)$ pairs
+use~\eqref{eq:11} and $g\ge\mu$. The supremum of the positive deficit has expectation
+$O(n^\xi)$, also for points on edges with fractional costs. Trimming partial ends loses
+only a bounded norm displacement. A path staying on one edge has bounded displacement.
+These estimates concern the original passage metric.
+
+\section{Local paths and prices}\label{roads}
+
+We next describe the paths that enter the comparison. A stationary potential makes the
+cost in excess of a linear price nonnegative after correcting the endpoints. But the
+potential reads the entire lattice. To compare routes using only local inputs we
+approximate its \emph{differences} at nearby endpoints. We follow \cite[Part~II]{O} and
+\cite[Part~V, \S\S3--8]{AB} here and in the appendix.
+
+\subsection{A stationary potential and the quantity to decrease}
+
+Return to $n^{-1}\Z^2$ and the coordinates of Section~\ref{band}. Take rational
+$v,w\in\operatorname{int}\Cone$ and rational $s$. Let $n$ be divisible by all fixed
+denominators needed for translations. Write $\|z\|_* = |[v\;\;w]^{-1}z|_\infty$. In these
+coordinates $A=(1,s)$ and $B=(s,1)$. The change to $(\xi_1,\xi_2)$ or $(u,y)$ and its
+inverse have norm at most two. Let $K_{\rm lat}$ bound $\|e_i\|_*$ uniformly in the
+initial neighborhoods.
+
+Define at vertices, and interpolate on bonds,
+\[
+ P_n(x)=\sup_{z\in\Z^2}\{\lambda_n h(z-nx)-T(nx,z)\}.
+\]
+
+For fixed $n$ this is stationary under lattice translations, nonnegative and integrable.
+Indeed $(1-\lambda_n)\mu(z-nx)> C|z-nx|_1^{7/8}$ for sufficiently large distances
+depending on $n$. Use~\eqref{eq:11} and sum the positive parts bounded by $C|z-nx|_1$ on
+the exceptional events. By the triangle inequality $P_n+n\lambda_n h$ has increments
+bounded by the passage cost in absolute value. Consequently
+\begin{equation}\label{eq:13}
+ D_n(\gamma)=Q_n(\gamma)+P_n(\mathrm{start})-P_n(\mathrm{end})\ge0
+\end{equation}
+is additive on physical walks, also for fractional edges. At any bounded random position
+$P_n$ is integrable by a finite maximum. For two positions defined by translated copies
+of the same rule, with the environment and any extra randomness translated jointly, the
+expected $P_n$ difference vanishes.
+
+\paragraph{Roads and marks.}
+
+A road of direction $d_0=A$ or $B$ is a doubly infinite oriented lattice walk with
+continuous nondecreasing nominal time tending to $\pm\infty$ at its two ends. It has
+finitely many edge occurrences on compact time intervals. Each point $x$ of nominal time
+$t$ satisfies
+\[
+ \|x-td_0\|_*\le r,\qquad r=s/1000 .
+\]
+
+For a translated road add its nominal origin to $td_0$. An occurrence records a position
+in the traversal order, so a vertex visited twice carries two distinct labels. At any
+specified nominal time the mark is the \emph{first} occurrence of that time. In
+particular, if the time is constant along an interval, assign the entire pause after the
+mark to the following period. We use this convention also for row centers and for all
+restrictions to periods. A period runs from an integer mark to the next such mark.
+
+The walk, its parametrization and its marks over an interval must be measurable functions
+of inputs within $\|\cdot\|_*$-distance 10 of the nominal interval. These inputs are
+physical weights and independent private product coordinates indexed by position and
+role. Translation by $d_0$ shifts the rule by one period, translating its inputs too. We
+require integrable raw cost between consecutive integer marks. Use a fixed order on
+relative step words and occurrence indices to settle ties. In a finite time window a road
+record is a finite list of edge intervals and continuous nominal maps with the usual
+Borel structure. First hits, comparisons and product integrals below are measurable in
+these records.
+
+For a pair of road rules, one in each direction, let $\beta$ be one plus the larger mean
+$Q_n$ of a period. Equation~\eqref{eq:13} gives
+\begin{equation}\label{eq:14}
+ \beta\ge1,\qquad \E D_n(\text{period})=\E Q_n(\text{period})\le\beta .
+\end{equation}
+
+For any forward interval, even selected afterwards, its defect is at most the sum of
+defects of its covering periods. For a signed interval we use the negative of forward
+$Q_n$ if the labels are reversed. This convention is for algebra only. All actual
+journeys pay nonnegative physical costs in their traversal direction.
+
+\paragraph{Which weights a road uses.}
+We distinguish three sets of inputs. All auxiliary arrays below have independent
+coordinates and are independent of each other and of the physical weights, except when we
+explicitly reuse an array.
+\begin{enumerate}[label=(\roman*)]
+\item The physical product $\omega=(\tau_e)_e$ determines the cost paid by the final path.
+\item Fix a deterministic set of bonds $D$. A common environment $\omega^D$ for a journey
+agrees with $\omega$ on $D$ and uses one fresh array of i.i.d.\ times on $D^c$. The full
+product itself is allowed. All roads in this journey use the same common environment. We
+require the actual traversals in the journey to lie in $D$.
+\item A \emph{prepared} road reads $\omega^D$ only at bond midpoints within
+$\|\cdot\|_*$-distance $r+K_{\rm lat}/n$ of its nominal line. Elsewhere its rule uses its
+own private i.i.d.\ replacements. This retains the weight of every bond the road
+traverses, so the joint law of the road and its traversed weights is unchanged. Different
+roads have separate private arrays. In particular, prepared parallel roads with disjoint
+strips are independent.
+\end{enumerate}
+Copies retain the original input positions, and translation moves every index. When
+applying~\eqref{eq:13} or comparing two roads we always form $P_n$ from their
+\emph{common} environment, before the individual road replacements. The potential for a
+different completion need never agree with it. Local conditional expectations are product
+integrals over all omitted inputs. This realizes them as functions of just the stated
+coordinates, including when two journeys reuse the same local road data.
+
+\paragraph{Initialization.}
+
+For a sufficiently large fixed constant $C_*'$ put
+\[
+ f(n)=1+\max_{|z|_1\le C_*'n}(g(z)-\mu(z)).
+\]
+
+It is nondecreasing and $o(n)$. There is an initial pair with $\beta\le C_s f(n)$ on
+sufficiently large multiples of a fixed denominator. Subdivide each nominal period into a
+fixed number $m$ of equal parts. Join their lattice endpoints using~\eqref{eq:11},
+translating the rule at each part and giving steps equal nominal durations. Take $m$ so
+large that the whole input and path of each part lie within $r/2$ of every nominal point
+of that part by the deterministic upper bounds on length and input radius
+in~\eqref{eq:11}. Each part has mean excess at most $C+f(n)+O(1/n)$ since
+$\mu(d_0)=h(d_0)$. Here $n$ is a multiple of the denominators of all subdivision points.
+The choices of $m,C_s$ can be made uniformly in the initial neighborhoods at fixed $s$.
+We will work with all pairs satisfying
+\begin{equation}\label{eq:15}
+ 1\le\beta\le C_s f(n).
+\end{equation}
+
+All uniform probability statements about~\eqref{eq:15} are for rules fixed before
+sampling. If $\mathfrak R_n$ denotes the deterministic class of such pairs of rules, a
+uniform exceptional probability means
+\[
+ \sup_{\mathcal R\in\mathfrak R_n}\Prob_{\mathcal R}(\text{exception})=o(1).
+\]
+The rules may depend on the law and the scale. Only the choices made by a fixed rule,
+such as lists or cut data in its observed field, may enter a samplewise supremum.
+
+\subsection{Local gauges}\label{gauges}
+
+We need prices whose endpoint adjustments telescope and can be read locally. Use
+$(\xi_1,\xi_2)$ coordinates for windows. A horizontal and a vertical prepared road have a
+canonical common vertex close to their nominal intersection. Indeed each lies within $2r$
+of its nominal line. Trim the portions within $4r$ nominal units of the intersection to
+opposite crossings of the square of radius $2r$ there. The two crossings meet by planar
+separation. If the meeting is interior to a lattice edge, a common endpoint is available
+within one lattice step. For $n$ large, choose the first pair of common vertex
+occurrences in the windows of nominal radius $6r$. This local construction commutes with
+translations.
+
+A signed journey between nearby marked cuts, using these intersections and a transverse
+road for parallel cuts, approximates the difference of $P_n$ to $O(\beta)$ in $L^1$,
+by~\eqref{eq:13}--\eqref{eq:14} on the finitely many covering periods. Throughout,
+bounded separations cost constants depending on that bound.
+
+For a marked cut (an integer mark with its road label) $X$ at nominal point $x$ define
+$m_X=\E P_n(X)-\E P_n(X_A)$ with $X_A$ the initial mark of a reference $A$-road. This
+deterministic number depends only on the type. Let $U_x=x+[-40,40]^2$, write $\Pi_I
+Z=\E[Z\mid I]-\E Z$ for the centered conditional expectation on specified inputs, and set
+\begin{equation}\label{eq:16}
+ \psi_X=m_X-\Pi_{U_x} Q_n(X,X^{+100}),
+\end{equation}
+using 100 forward periods. This reads only the road's own inputs in $U_x$. For nearby
+marked cuts of roads in one common environment,
+\begin{equation}\label{eq:17}
+ \E|(\psi_Y-\psi_X)-(P_n(Y)-P_n(X))|\le C\beta .
+\end{equation}
+
+To prove~\eqref{eq:17}, first specify two transverse road labels with distinct private
+arrays and marks at nominal distance at most four. These choices specify indices only.
+All input values are still random. Both roads use one common product. Let $I$ be the
+union of their respective inputs in their own squares. Every shared physical input lies
+near the intersection, inside both squares. Projecting either forward cost on $I$
+therefore gives exactly its projection in~\eqref{eq:16}. The near signed journey is
+$I$-measurable since locality adds at most 21 in these coordinates. Thus $P_n(Y)-P_n(X)$
+differs from its conditional expectation on $I$ by $O(\beta)$ in $L^1$.
+
+Write $X^+=X^{+100}$ and $Y^+=Y^{+100}$. The identity to project is
+\[
+ \begin{aligned}
+ P_n(Y)-P_n(X)
+ &= [P_n(X^+)-P_n(X)]-[P_n(Y^+)-P_n(Y)]\\
+ &\quad + P_n(Y^+)-P_n(X^+).
+ \end{aligned}
+\]
+At the far marks insert fresh transverse roads through the nominal ends and join through
+their intersection. On each leg one coordinate is at least $100-4-1$ from the near origin
+before the padding of 21. This far signed journey is independent of $I$ and approximates
+the last difference in $L^1$ within $O(\beta)$. Hence the \emph{centered projection} of
+the last difference has norm $O(\beta)$. The independence concerns the journey alone.
+
+Replace the bracketed increments by the two forward excesses
+using~\eqref{eq:13}--\eqref{eq:14}. Centered projection costs at most a factor of two in
+$L^1$. Restoring the mean $m_Y-m_X$ gives~\eqref{eq:17} with the sign in~\eqref{eq:16}.
+For parallel or shared labels insert a fresh transverse label. Subdivide larger bounded
+distances using intermediate lattice translates within one unit of prescribed points.
+
+For a road $W$ at successive integer marks $i,i+1$ put
+$C_i=C_{W,i}=Q_n(i,i+1)+\psi_i-\psi_{i+1}$. Then $\E|C_i|\le C\beta$. For a particular
+occurrence between these two marks, with nominal time $t\in[i,i+1]$, interpolate by
+\[
+ \psi(t)=\psi_i+Q_n(i,t)-(t-i)C_i .
+\]
+
+With occurrence labels understood the signed corrected cost is
+\begin{equation}\label{eq:18}
+ C_W(t,t')=Q_n(t,t')+\psi(t)-\psi(t')=(t'-t) C_i
+\end{equation}
+in a single period of road $W$, and is additive across periods. Hence an interval of
+length at most $\ell\le1$ in a prescribed bounded window has absolute corrected cost at
+most $\ell$ times the sum of $|C_i|$ over the window.
+
+Consider switches between a fixed finite list of roads in the same common environment.
+Over all common vertices and occurrence labels in bounded windows, the supremum of the
+absolute gauge difference has expectation $O(\beta)$. Indeed
+\[
+ (\psi(t)-P_n(t))-(\psi_i-P_n(i))=D_n(i,t)-(t-i)C_i.
+\]
+
+Use nonnegativity,~\eqref{eq:14},~\eqref{eq:17} and cancellation of the common vertex
+potential. In particular $D_n(i,t)\le D_n(i,i+1)$ uniformly over occurrences, even
+throughout a pause.
+
+We also have, for a fixed bounded window on a road,
+\begin{equation}\label{eq:19}
+ \E\left[\sup_t|\psi(t)|+\sup_{t,t'}|Q_n(t,t')|\right]
+ \le C_s(\beta+n^\xi),\qquad \xi=9/10 .
+\end{equation}
+
+Every forward subinterval costs at least minus the maximum lower deficit of
+Section~\ref{passage} in a fixed box, since $\mu\ge\lambda_n h$. For a full period of
+excess $X$, this gives $\E|X|=\E X+2\E X_-\le\beta+O(n^\xi)$. A subinterval is bounded
+above by that period's excess plus twice the deficit. Sum over the covering periods.
+
+Apply this also to~\eqref{eq:16}, where centering costs at most a factor two, and to a
+signed comparison between the two reference marks to bound the deterministic offsets.
+Interpolation proves~\eqref{eq:19}.
+
+The suprema themselves read only the one road, although the proof of their estimates used
+other roads. A fixed radius $r_0$ in these coordinates covers all input padding for
+intersections, local gauges and road records. It can be chosen independently of small
+$s$.
+
+\section{Signed links and the saving between two rows}\label{links}
+
+\subsection{Links between adjacent walls}
+A link joins two transverse roads, called walls, in a specified band. We measure its
+price from fixed marks on the walls. This makes the prices additive at a shared wall even
+if the best attachment occurs on either side of the mark.
+
+Choose $m_s\equiv1\pmod {8000}$ large and put
+\[
+ \sigma=1/m_s,\qquad s=8000\sigma,\qquad \Phi=\{0,\sigma,\ldots,1-\sigma\}.
+\]
+
+Take transverse $B$-roads $W_j$ with nominal origins $jA+\phi B$, $j\in\Z$, at a common
+deterministic phase $\phi\in\Phi$. Their nominal marks have $y$-coordinates $js+\phi+\Z$.
+For each row $k\sigma$, the center on a wall is its first occurrence at that nominal
+height. The pause convention of Section~\ref{roads} applies here too. The signed link
+$X_{j,k}$ from $W_j$ to $W_{j+1}$ is the least value of
+\begin{equation}\label{eq:20}
+ C_{W_j}(x_0,x)+Q_n(\gamma)+\psi_{W_j}(x)
+   -\psi_{W_{j+1}}(x')+C_{W_{j+1}}(x',x'_0) .
+\end{equation}
+
+Here $x,x'$ are vertex occurrences on the two walls, $x_0,x'_0$ their row centers, and
+$\gamma$ satisfies~\eqref{eq:7} translated to $jd\le u\le(j+1)d$ with the same end
+padding and with $y_0=k\sigma$. The terms $C_W$ use signed travel and the crossing itself
+pays its actual cost less the tilt. Its endpoint labels are fixed when evaluating a
+competitor.
+
+There is a candidate for large $n$, by a lattice staircase within $O(1/n)$ of the center
+line running across both strips. Cut it at wall meetings by planarity. The error
+$2r+O(1/n)$ fits in the end padding. For fixed labels loops may be erased, leaving
+finitely many simple candidates. The whole minimum uses only a fixed neighborhood of the
+link.
+
+At phase zero let $X$ have the equal mixture of the laws of $X_{0,k}$ for $0\le k<m_s$.
+Translation by $-jA-\phi B$ and an integer multiple of $B$ identifies the law at
+$j,k,\phi$ with the phase-zero law at index $k-8000j-m_s\phi$ modulo $m_s$ in column
+zero. Thus averaging over phases gives the law of $X$. At phase zero every $m_s$
+consecutive columns of a constant row give the same average of the means of any bounded
+function. This uses coprimality.
+
+\begin{proposition}[Bounded link estimate]\label{bounded}
+For a fixed small $s$ there is an integer $Q_0\ge2$ such that for each $\zeta>0$ there is
+$T_{\min}$ with the following property. Given $T\ge T_{\min}$ and integer $J\ge1$, take
+$v,w$ sufficiently close to $P,Q$ inside the face cone and then $n$ sufficiently large on
+the required progression. For every pair of rules fixed in advance
+satisfying~\eqref{eq:15}, put
+\[
+ \begin{gathered}
+  W_M(x)=\min(x_+,M)-\min(x_-,Q_0 M),\quad x_\pm=\max(\pm x,0),\\
+W(x)=J^{-1}\sum_{i=0}^{J-1} W_{2^iT}(x).
+ \end{gathered}
+\]
+
+Write $\E_\phi$ for expectation at a fixed phase. Then
+\begin{equation}\label{eq:21}
+ \begin{gathered}
+  \sup_{j,k,\phi}\E_\phi(X_{j,k}/\beta)_-\le C_X,\\
+\E W(X/\beta)\le\zeta,\qquad
+ \E\min((X/\beta)_+,T)\le C_X+\zeta.
+ \end{gathered}
+\end{equation}
+
+The constant $C_X$ may be fixed before choosing $s$. The same $Q_0,T_{\min}$ can serve
+with directions exchanged.
+\end{proposition}
+
+The appendix proves~\eqref{eq:21}, the counterpart of \cite[Part~V, (8.3) and
+Proposition~8.4]{AB}. Its proof uses neither the test in Section~\ref{test} nor any
+assumption about variability of paths in a prescribed band. The first estimate holds
+separately at every phase. The other two refer to the mixture. In particular, the
+comparison will only use a capped first moment on the positive side.
+
+\subsection{Three routes with common endpoints}\label{primary}
+First improve the $A$-road, called $G$. Fix the phase and the two road rules before
+sampling. In the notation of Section~\ref{roads}, take the primary common environment
+$\omega^{D_0}$ with $D_0$ the bonds whose midpoints lie in $|\xi_2|\le 3s/5$. Evaluate
+$G$ and all $W_j$ by their prepared rules in this environment. Write $c_j$ for the
+canonical meeting of $G$ and $W_j$, with both labels recorded. Use the wall label for the
+endpoints of each complete price.
+
+Compare the direct portion of $G$ from $c_j$ to $c_{j+1}$ with two routes that go forward
+up $W_j$, cross by the minimizing link, then go forward up $W_{j+1}$ to $c_{j+1}$. Their
+respective rows are
+\[
+ y=(j+7/16)s,\qquad y=(j+9/16)s .
+\]
+
+The height margins $7s/16$ exceed the band and tracking errors $s/50+2r+6r$. All journeys
+are physical. On a link $|\xi_2|\le 9s/16+s/50+s^2/(20d)<3s/5$, and on the walls
+$9s/16+s/50+10r<3s/5$ suffices, with room for rounding.
+
+The geometry in column zero is shown in Figure~\ref{fig:rows}.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=9.25cm,y=4.35cm,>=Stealth,font=\small]
+  \fill[accent!10] (0,0.4175) rectangle (1,0.4575);
+  \fill[accent!10] (0,0.5425) rectangle (1,0.5825);
+  \filldraw[fill=ochre!23,draw=ochre,line width=.75pt]
+       (.125,.4125) rectangle (.25,.4625);
+  \draw[ink!65,thin,-{Stealth[length=1.8mm]}] (-.055,0)--(1.105,0)
+       node[right] {$\xi_1$};
+  \draw[ink!65,thin,-{Stealth[length=1.8mm]}] (0,-.04)--(0,1.105)
+       node[above] {$y/s$};
+  \draw[ink!55,densely dotted] (0,1)--(1,1);
+  \draw[ink!55,densely dotted] (1,0)--(1,1);
+  \draw[ink,line width=1.1pt] (0,0)--(1,1)
+      node[pos=.73,above left=2pt] {$G$};
+  \draw[ink,line width=1.15pt] (0,0)--(0,.5625) (1,.4375)--(1,1);
+  \foreach \y in {.4375,.5625}{
+    \draw[accent,line width=.85pt,-{Stealth[length=2.5mm]}] (0,\y)--(.81,\y);
+    \draw[accent,line width=.85pt] (.805,\y)--(1,\y);
+  }
+  \draw[ink,line width=.9pt,-{Stealth[length=2.4mm]}] (0,.12)--(0,.31);
+  \draw[ink,line width=.9pt,-{Stealth[length=2.4mm]}] (1,.68)--(1,.87);
+  \draw[ochre] (.1875,.41)--(.1875,.315);
+  \node[ochre,below] at (.1875,.315) {$S$};
+  \node[ink,left=3pt] at (0,.225) {$W_0$};
+  \node[ink,right=3pt] at (1,.775) {$W_1$};
+  \node[accent,left=3pt] at (0,.4375) {$7/16$};
+  \node[accent,left=3pt] at (0,.5625) {$9/16$};
+  \node[accent,right=3pt] at (1,.4375) {$L_-$};
+  \node[accent,right=3pt] at (1,.5625) {$L_+$};
+  \fill[ink] (0,0) circle (1.7pt) node[below left=1pt] {$c_0$}
+             (1,1) circle (1.7pt) node[above right=1pt] {$c_1$};
+  \node[left] at (0,1) {$1$};
+  \node[below] at (1,0) {$1$};
+\end{tikzpicture}
+\caption{Nominal paths in the first column. Each detour travels up the
+left wall, across a shaded band and up the right wall. The rectangle
+defining $S$ meets the lower band but misses the direct road, the upper
+band and both walls. The tracking errors are omitted.}
+\label{fig:rows}
+\end{figure}
+
+Suppressing the column index on $L_\pm$, for the three complete $Q_n$ costs corrected by
+$\psi_{W_j}(c_j)-\psi_{W_{j+1}}(c_{j+1})$, write $L_{0,j},L_-,L_+$, respectively. Put
+$Z_j=\beta^{-1}\min(L_{0,j},L_-,L_+)$.
+
+For example, on the first wall the two terms $C_{W_j}(c_j,x_0)+C_{W_j}(x_0,x)$ add to
+$C_{W_j}(c_j,x)$ even if $x$ precedes $x_0$. Thus every competitor for a given link has
+the same added corrected intervals between the meetings and row centers by~\eqref{eq:18}.
+The minimizing link also minimizes the complete price. By~\eqref{eq:18}, each of the two
+added intervals has nominal length at most $2s$, giving
+\begin{equation}\label{eq:22}
+ L_\pm/\beta=X_{j,k_\pm}/\beta+e_\pm,\qquad
+ \sup_\phi \E_\phi |e_\pm|\le C_1 s .
+\end{equation}
+
+Along $G$ use~\eqref{eq:18} with its own labels and the two switch estimates
+after~\eqref{eq:18}. This bounds $\E_\phi |L_{0,j}|/\beta$ by a constant. Together with
+the first bound in~\eqref{eq:21} this gives $\sup_{\phi,j}\E_\phi|Z_j|\le C_0$, with
+$C_0,C_1$ uniform in small $s$.
+
+\subsection{Separation on the interval of identity}
+By translation take $j=0$. The set~\eqref{eq:8} lies strictly above the prepared strip of
+$G$, strictly between the wall strips, below the upper link band, and inside the region
+of retained weights. For example $\xi_2\ge(7/16-1/40-1/4)s>s/8$ there. Reveal all private
+arrays, all completion variables and the physical weights off $S$. This fixes the wall
+records, the two meetings, their locally computed gauges and the upper price. It leaves
+the physical variables in $S$ independent with law $\nu$. In particular, none of the
+global potential is revealed as extra data. The lower minimizer may depend on the
+unrevealed weights.
+
+In the lower price the remaining terms besides the crossing's $Q_n$ are wall trips and
+endpoint gauges. Uniformly over permitted attachments their absolute values have expected
+supremum $O_s(\beta+n^\xi)$ by~\eqref{eq:19}. On $|L_-|\le T\beta$ the crossing excess is
+at most $T\beta$ plus this supremum. Markov's inequality and $\beta=o(n)$ uniformly
+by~\eqref{eq:15} give~\eqref{eq:9} for each fixed $T$. Proposition~\ref{separate} now
+gives~\eqref{eq:10} at each phase for sufficiently close directions. The same reasoning
+works with the roles exchanged.
+
+Take $s$ small enough that $C_*\sqrt{s}<1/8$. For each fixed $T$ the probability
+in~\eqref{eq:10} is then at most $1/4$ for sufficiently large $n$. In the following,
+unindexed expectation or probability of a phased variable includes the uniform phase
+average. For $\zeta\le1$,~\eqref{eq:21}--\eqref{eq:22} imply
+\[
+ \Prob\{\max(|L_-|,|L_+|)>T\beta\}\le C/T .
+\]
+
+Indeed a link above $T/2$ in normalized units contributes at least $T/2$ to its positive
+part capped at $T$. The negative part and the errors have the stated first moments. Take
+$T$ large enough to make this probability at most $1/4$. With probability at least $1/2$
+both prices are in the interval of identity for $W$ after normalization and differ by
+more than 16 before normalization. The function $W$ is nondecreasing and 1-Lipschitz.
+Since $W(\min(x,y))=\min(W(x),W(y))$, the gain over the average of the two clipped values
+is always nonnegative. On the specified event the gain is $|L_--L_+|/(2\beta)>8/\beta$.
+Comparing also with the direct route can only reduce the minimum. Applying~\eqref{eq:21}
+and~\eqref{eq:22} gives
+\begin{equation}\label{eq:23}
+ \boxed{\quad\sup_{\phi,j}\E_\phi|Z_j|\le C_0,\qquad
+ \E W(Z_j)\le C_1s+\zeta-4/\beta .\quad}
+\end{equation}
+
+Only the event in~\eqref{eq:10} within the price interval was needed. In particular this
+argument has no dependence on a rate for convergence of the nonrandom passage-time error.
+
+\section{From bounded prices to a physical path}\label{blocks}
+
+A large positive price may be hidden by truncation. We group columns into blocks and
+construct a second route which uses fresh inputs in the middle of a block. We can then
+bound the cost of a large primary price on the event that the alternative is expensive
+too. The path itself is chosen once for all clipping levels. This is the block comparison
+of \cite[Part~V, \S\S9.2--9.5]{AB}.
+
+Choose a fixed integer $L\ge10$ so large that all inputs to a primary crossing at $i$ and
+the record and gauges of $G$ within two nominal units of $i$ are in $|\xi_1-i|\le L$. The
+locality bounds of Sections~\ref{roads}--\ref{links} permit this choice uniformly before
+$s$. Set $R=4L$, $a_1=12L$, $b_1=24L$. For each integer $m$ choose
+\[
+ K_h=\sum_{|i-h|\le R}(Z_i)_+,\qquad
+ t_m=\argmin_{h\in\{mb_1,mb_1+a_1\}} K_h
+\]
+with earlier choice at ties. At fixed phase the two sums have disjoint input sets and
+expectation at most $(2R+1)C_0$. Thus at every phase
+\begin{equation}\label{eq:24}
+ \Prob_\phi(K_{t_m}>x)\le C_R x^{-2},\qquad
+ \E_\phi K_{t_m}\ind_{\{K_{t_m}>M\}}\le 2C_R/M .
+\end{equation}
+
+\subsection{An alternative for each fixed pair}
+
+Before looking at any inputs fix a phase and a deterministic eligible pair $t,u'$ in
+successive blocks. There are four such pairs. Construct a candidate for each, with all
+the random choices of cuts deferred. Put $j_0=t+1$, $k=u'-1$ and
+\[
+ f_t(x)=s(j_0+(x-j_0+1)/4).
+\]
+
+Use a separate common environment $\omega^{D_{t,u'}}$ for this pair. Its retained set
+consists of the physical bonds with midpoints in
+\begin{equation}\label{eq:25}
+ |\xi_1-t|\le L\quad\text{or}\quad |\xi_1-u'|\le L
+       \quad\text{or}\quad |y-f_t(\xi_1)|\le s.
+\end{equation}
+
+Take fresh completion variables outside this set. Give its transverse walls fresh private
+arrays and keep phase $\phi$. Write $G^0$ and $G^*$ for the primary and alternative
+copies of $G$. Reuse the private inputs of $G^0$ for $G^*$. At either end the two local
+records and their gauges agree. Indeed, within the required end window all the common
+inputs of the prepared $G$ lie in its narrow strip, hence in $D_0\cap D_{t,u'}$, and its
+other inputs have been copied. The local product integrals in~\eqref{eq:16} agree as
+functions of these inputs.
+
+Go forward on $G^*$ from $c_t$ to its meeting with the new wall $j_0$, then forward to
+the link in column $j_0$ at height $f_t(j_0)$. Use minimizing links at $f_t(j)$ for
+$j_0\le j<k$, joining them up their shared walls. At wall $k$ continue to its meeting
+with $G^*$ and follow $G^*$ to $c_{u'}$.
+
+These rows are on the mesh. The nominal gaps on $G$ are one up to $12r$. On walls the
+first and intermediate rises are $s/4$, and the last is $3(k-j_0)s/4$. These exceed both
+endpoint errors since the errors are at most $s/50+2r$ for attachments and $6r$ for
+meetings. For the links the distance in height from $f_t(\xi_1)$ is at most
+\[
+ s/50+(s/4)(1+s/(20d))<s/2 .
+\]
+
+Intermediate wall trips have the analogous bound $s/4+s/50+4r<s/2$. The end walls lie in
+the retained end windows. Thus every step used has its physical weight.
+
+Let $U(t,u')$ be this path's $Q_n$ corrected using the \emph{primary wall labels} at
+$c_t,c_{u'}$, divided by $\beta$. In adding~\eqref{eq:20} there are four label switches.
+At $c_t$ compare the primary wall with $G^0$ in the primary environment. Transfer the
+identical local gauge to $G^*$, then compare $G^*$ with the new wall at their meeting in
+the alternative environment. At the far end do this in reverse, first using the new wall
+and $G^*$, then $G^0$ and the primary wall. Each use of~\eqref{eq:17} and the switch
+estimate is within one common environment. The only quantities transferred between
+environments are local records and gauges.
+
+After these switches the remaining terms are corrected intervals between successive row
+centers, the end-wall intervals and two short portions of $G$. By~\eqref{eq:18} and the
+switch bound,
+\begin{equation}\label{eq:26}
+ \begin{gathered}
+  U(t,u')=\sum_{j=j_0}^{k-1}X_j^*/\beta+e,\qquad \sup_\phi\E_\phi|e|\le C_{b_1},\\
+\Prob\{U(t,u')>T\}\le C_{b_1}/T .
+ \end{gathered}
+\end{equation}
+
+Here $X_j^*$ are the links in the alternative completion. For the last bound
+use~\eqref{eq:21} in phase average, testing each positive term at $T/(2(k-j_0))$ and the
+error at $T/2$.
+
+At each fixed phase $U(t,u')$ is independent of the joint collection of $Z_i$ for
+$t+R<i<u'-R$. Indeed their input windows miss the end windows in~\eqref{eq:25}. On them
+\[
+ s\xi_1-f_t(\xi_1)=s(3(\xi_1-j_0)/4-1/4)>s+3s/5.
+\]
+
+The two sets of retained physical inputs are disjoint there. The other shared variables
+are confined to the end neighborhoods. Private replacements elsewhere are independent.
+This independence is for deterministic pairs at a fixed phase. We will drop the event of
+selecting the pair before applying it.
+
+\subsection{Removing the clipping}
+
+Use translated copies of the fixed-pair construction. Put $I=[t_m,t_{m+1})\cap\Z$ and let
+\[
+ V_m=\min\left(\sum_{i\in I} Z_i,\ U(t_m,t_{m+1})\right).
+\]
+
+Choose the cheaper actual path with these common labels, preferring the primary on
+equality. In raw units its cost is bounded by travel on $G$ between the same meetings.
+This proves integrability, also for prefixes, by finitely many covering periods. The
+endpoint gauges are integrable by~\eqref{eq:19}.
+
+For any $M\ge T$ let $F_M=\{U(t_m,t_{m+1})>M\}$. Then
+\begin{equation}\label{eq:27}
+ \begin{aligned}
+  V_m &\le \sum_{i\in I}W_M(Z_i)
++\ind_{F_M}\sum_{i\in I}(Z_i)_+\ind_{\{Z_i>M\}}\\
+&\quad +[1+(b_1+a_1)Q_0]M\sum_{i\in I}\ind_{\{Z_i>M\}}.
+ \end{aligned}
+\end{equation}
+
+With no upper overflow the first sum suffices. On $F_M$ the second covers all lost
+positive terms. Otherwise if an overflow occurs the alternative costs at most $M$ and
+each clipped price is at least $-Q_0M$.
+
+Near each chosen end, a lost term in the middle sum forces the corresponding $K_{t_m}$ or
+$K_{t_{m+1}}$ to exceed $M$. The contribution is $O_R(1/T)$ in mean by~\eqref{eq:24}. In
+the interior sum over the four deterministic pairs, discarding the event of choosing the
+pair, and apply fixed-phase independence before averaging. By~\eqref{eq:23}
+and~\eqref{eq:26} its mean is bounded by $4(b_1+a_1)C_0 C_{b_1}/T$.
+
+Under the phase average the first sum has mean $b_1\E W_M(Z_0)$, since the prefix removed
+at one end and the prefix added at the next have the same law by translation. For the
+last sum enlarge the interval to the deterministic range of all possible indices.
+Average~\eqref{eq:27} over $M=2^iT$, $0\le i<J$. Use $\sum_M M\ind_{\{z>M\}}\le2z_+$
+and~\eqref{eq:23}. This proves
+\begin{equation}\label{eq:28}
+ b_1^{-1}\E V_m\le C_1s+\zeta+C_{b_1,1}/T+
+     C_{b_1,2}(1+Q_0)/J-4/\beta .
+\end{equation}
+
+Constants here, apart from the explicitly displayed $Q_0$, can be taken uniform for small
+$s$. For the whole output road choose one deterministic phase with mean no larger than
+this average. This is a choice based on the law.
+
+\section{Rescaling and contradiction}\label{scale}
+
+Concatenate the chosen paths in their common endpoint occurrences. They commute with
+translation by $b_1 A$ and shift of block index, indexing private arrays by translated
+block and possible cuts.
+
+Along a chosen path $|\xi_2|\le C_{b_1}s$ and every backward displacement in $\xi_1$ is
+at most $C_{b_1}s$. Indeed the ordered column intervals have $O(s)$ end padding,
+and~\eqref{eq:7} controls each interior. The end portions of $G$ and the wall trips have
+the tracking bounds of Section~\ref{roads}. The alternative rises as in~\eqref{eq:25}
+over at most $b_1+a_1$ columns.
+
+Parametrize each chosen path by fractional length $z\in[0,1]$ and let $M(z)$ be the
+running maximum of $\xi_1$ on that path. For $t=t_m,u'=t_{m+1}$ use nominal time
+\[
+ t+(u'-t-s)\frac{M(z)-M(0)}{M(1)-M(0)}+sz .
+\]
+
+The denominator is $u'-t+O_{b_1}(s)$ and is positive for small $s$. This time is strictly
+increasing and within $O_{b_1}(s)$ of $\xi_1$. The resulting tracking bound in
+$\|\cdot\|_*$ is $C_{\rm tr}s$. All inputs about each nominal position lie within a fixed
+distance $L_b$ of it, since only a bounded number of neighboring blocks and bounded
+windows for the four possible pairs are queried. Constants $C_{\rm tr},L_b$ can be fixed
+before $s$, including in the exchanged orientation.
+
+The chosen block has excess $\beta V_m+\psi_{m+1}-\psi_m$ with the primary endpoint
+gauges. To pass to the deterministic interval $[mb_1,(m+1)b_1]$ add the excess of the
+prefix from $mb_1$ to $t_m$ and subtract the corresponding next prefix. These integrable
+prefix variables have equal law. The gauge terms also cancel in expectation. Thus a
+deterministic interval of length $b_1$ starting at such a boundary has mean excess
+$\beta\E_\phi V_m$.
+
+Choose a common integer $D\ge2$ divisible by $b_1$, with $C_{\rm tr}/D\le1/1000$,
+$L_b/D\le10$. Divide positions and nominal parameters by $D$. The same physical path is
+an admissible road at scale $Dn$. The mean displacement over $D$ old nominal units is
+$DA$ by translation of the bounded offsets. The change of tilt subtracts
+$Dn(\lambda_{Dn}-\lambda_n)h(A)\ge0$ from its mean excess. Hence its mean period excess
+at the new scale is at most $(D/b_1)\beta\E_\phi V_m$. Construct the second road with the
+exchanged roles, choosing fresh private arrays. Only the marginals
+enter~\eqref{eq:14}--\eqref{eq:15}.
+
+For clarity, the choices are made in the following order.
+\begin{enumerate}
+\item Fix the proposed face, initial direction neighborhoods and structural radii, then
+the common block and $D$. The constants in~\eqref{eq:10} are already available. In
+particular $\ell$ and the finite second moments of the resampling densities are fixed.
+\item Choose $s$ on the mesh small enough for~\eqref{eq:10} to give the required bound
+for large $n$, for the geometric margins, and for $DC_1s<1/4$. Fix $C_s$
+in~\eqref{eq:15}. Choose $\zeta\le1$ with $D\zeta<1/4$.
+\item Take $Q_0,T_{\min}$ from~\eqref{eq:21}, then $T$ sufficient for~\eqref{eq:23} and
+$D C_{b_1,1}/T<1/4$. Take $J$ so that $D C_{b_1,2}(1+Q_0)/J<1/4$.
+\item Choose rational $v,w$ in the interior of $\Cone$ sufficiently near the two
+endpoints for~\eqref{eq:21} in both orientations and for Section~\ref{band}. They exist
+because the cone has interior. Impose the common divisibility requirements and take $n$
+large last. All estimates apply uniformly under~\eqref{eq:15}. In particular the time
+after which~\eqref{eq:9} gives the desired error may depend on the fixed $T$ and $s$.
+Neither of these is chosen using that time.
+\end{enumerate}
+
+Equation~\eqref{eq:28} bounds both new mean period excesses by $\beta-4D$. Consequently
+$\beta'\le1+\beta-4D\le\beta-1$. Initialize as in Section~\ref{roads} and iterate.
+Multiplication by $D$ preserves divisibility and $f$ is nondecreasing, so~\eqref{eq:15}
+persists. After finitely many iterations~\eqref{eq:14} fails. This excludes every face
+satisfying~\eqref{eq:1}.
+
+Every nontrivial boundary segment is contained in a supporting face by taking a support
+at its midpoint. Section~\ref{contact} therefore gives exactly the asserted maximal
+segments and strict convexity in all other cases. \hfill$\square$
+
+\appendix
+\setcounter{equation}{0}
+\renewcommand{\theequation}{A\arabic{equation}}
+\renewcommand{\theHequation}{appendix.\arabic{equation}}
+\section*{Appendix. Proof of the bounded link estimate}
+\phantomsection\addcontentsline{toc}{section}{Appendix. Proof of the bounded link estimate}
+
+Here we prove Proposition~\ref{bounded}. We derive the selected-path estimates of
+\cite[Part~V, \S\S6--8]{AB} with the moment assumption of Theorem~\ref{main}. The proof
+does not use~\eqref{eq:10}.
+
+The difficulty is that a long inexpensive path chooses the cells where we observe its
+local costs. The negative part of a cost need only be integrable. A first-moment estimate
+at a fixed cell gives little control over such a selected list. We obtain a stronger
+bound by joining box minima in increasing order. A deterministic rearrangement then
+controls the negative tails on lists that stay in a narrow cone.
+
+Fix the pair of rules in~\eqref{eq:15}. Work at phase zero on the grid of $A$-roads at
+$\xi_2\in\Z$ and $B$-roads at $\xi_1\in\Z$, all prepared in one common product with
+separate private arrays. A grid cell is $z+[0,1)^2$ in $(\xi_1,\xi_2)$ coordinates,
+indexed by $z\in\Z^2$. These cells differ from the microscopic tiles of
+Section~\ref{test}. The construction is covariant under integer grid translations.
+
+\section{Selecting observations along paths}\label{lists}
+
+Suppose a field of indicators on $\Z^2$ has marginal probabilities at most $p_0$ and can
+be partitioned into $\chi$ classes, independent within each class. For paths of at most
+$L$ lattice steps from zero, counting distinct sites, we have
+\begin{equation}\label{eq:A1}
+ \E\max_\pi \sum_{z\in\pi} I_z\le C_\chi(L+1)\sqrt{p_0}.
+\end{equation}
+
+In one class, the possible ordered lists of $j$ distinct marked sites visited have total
+successive distance at most $L$ including the distance to the first. There are at most
+$4^j\binom{L+2j}{2j}$ such lists by summing the products of $4(d+1)$ over step lengths
+with sum at most $L$. Multiply by $p_0^j$ and sum the tail probabilities bounded by
+$\min(1,(C(L+1)\sqrt{p_0}/j)^{2j})$. Splitting at twice the numerator, or summing
+geometrically if the numerator is below $1/2$, proves~\eqref{eq:A1}. Sum over the
+classes.
+
+Consequently a nonnegative local field with a fixed dependence radius and tail bound $p(t)$ has
+\begin{equation}\label{eq:A2}
+ \E\sup_\pi\sum_{z\in\pi} U_z\ind_{\{U_z>T\}}
+ \le C(L+1)\left(T\sqrt{p(T)}+\int_T^\infty\sqrt{p(t)}\,dt\right).
+\end{equation}
+
+Use the level-set integral and residue classes. Bounded multiplicities multiply these
+bounds by the same factor.
+
+We record two consequences.
+
+\paragraph{Varying rows.} Let $V_{j,k}$ be bounded by $B_{\max}$ in absolute value, read
+inputs a bounded distance from $(jd,k\sigma)$ in $(u,y)$, and have means averaging to
+$\bar v$ on every $m_s$ consecutive columns of a constant row. For any $\varepsilon>0$,
+choose $\theta>0$ small enough. For all large $N$,
+\begin{equation}\label{eq:A3}
+ \E\sup_{k_j,O}\left|\sum_{0\le j<N,\ j\notin O}(V_{j,k_j}-\bar v)\right|\le\varepsilon N
+\end{equation}
+when $|O|\le\theta N$ and $|k_0|+\sum_{j=1}^{N-1}|k_j-k_{j-1}|\le\theta N$.
+
+To prove it divide into blocks of $b$ columns, $b$ a large multiple of $m_s$. Mark a
+block and constant row when its average differs from $\bar v$ by more than $t$. By finite
+dependence along the row the variance is at most $CB_{\max}^2/b$, so the mark probability
+is at most $CB_{\max}^2/(bt^2)$. In block and row indices the number of independent
+classes needed is bounded independently of large $b$ by taking block parity and a fixed
+row spacing.
+
+The first rows of successive blocks can be visited in $\lfloor N/b\rfloor+\theta N$
+steps. If $\theta\le1/b$,~\eqref{eq:A1} controls the expected maximal count of marked
+blocks by $C(N/b+1)B_{\max}/(\sqrt b\,t)$. At most $\theta N$ blocks have internal row
+changes. Charge $bt$ for unmarked unchanged blocks, $2B_{\max}b$ for the others and a
+last fragment, and $2B_{\max}|O|$ for omissions. Choose $t$ small, $b$ large and then
+$\theta$ small. This proves~\eqref{eq:A3} uniformly over the fields with the fixed
+bounds.
+
+\paragraph{Thin ordered lists.} Let $J_z\ge0$ be i.i.d.\ on a translate of $S_0\Z^2$ in
+grid coordinates, $S_0$ a fixed integer. Suppose the expected largest sum on any chain
+inside a deterministic square of side $L$, each successive coordinate increment at least
+$2S_0$, is at most $C(L+1)$, including for singletons. Fix a compact set $\mathcal
+K\subset GL_2(\R)$ and constants $H,C$ and a multiplicity bound. For a deterministic
+$E\in\mathcal K$, let $\law_E$ be the class of chronological lists on this translate with
+that multiplicity bound for which $p_i=E^{-1}z_i$ satisfy the coordinatewise constraints
+\begin{equation}\label{eq:A4}
+ p_j-p_i\ge-H(1,1)\ (i<j),\qquad
+ p_i\in[-H,CN+H]\times[-H,\delta N+H].
+\end{equation}
+
+The matrix $E$ is fixed before seeing the field. The list may be chosen after
+observation. For each integer $F\ge1$ and each real $0\le\delta\le F^{-2}$ we have,
+uniformly over the fixed matrices,
+\begin{equation}\label{eq:A5}
+ \sup_{E\in\mathcal K}\E\left[\sup_{\pi\in\law_E}\sum_{z\in\pi} J_z\ind_{\{J_z>T\}}\right]
+\le CN/F+CF+C_F(N+1)/\sqrt T,\quad T\ge1 .
+\end{equation}
+
+We prove this for one $E$ at a time, with constants depending on $\mathcal K$. In
+$p$-coordinates partition the plane into half-open rectangles
+\[
+ [i(H+2)F^2,(i+1)(H+2)F^2)
+ \times[j(H+2),(j+1)(H+2)).
+\]
+On each of the four parity classes of rectangle indices $(i,j)$ the visited indices are
+weakly increasing in both coordinates, since a drop by two would exceed $H$. Count each
+visited rectangle once. It contains at most $m=\lceil C'F^2\rceil$ sites by disjoint
+fundamental cells and uniform bounds on the coordinate maps. Apart from the multiplicity
+factor, its contribution is bounded by $2M+mD\ind_{\{D>T\}}$, with $M$ its largest and
+$D$ its third largest observation. Count ties at separate sites and fill missing order
+statistics with zeros.
+
+Put $b=\lceil\sqrt m\rceil$. For this fixed basis choose in advance an injection of the
+sites in each rectangle into a $b$ by $b$ square in a fresh copy of the same lattice,
+with lower corner at offset $4S_0 b(i+j,i+2j)$ from its origin. These squares are
+disjoint. Fill unused sites independently with the common law. The resulting i.i.d.\
+field works simultaneously for all lists in $\law_E$. A weakly increasing sequence of
+distinct indices yields a permitted chain by taking a maximum site from each new square,
+because in both coordinates successive corners advance by at least $4S_0 b$. The index
+ranges fit all squares in side $O(F(N/F^2+\delta N+1))$. The chain hypothesis bounds the
+sum of maxima by $O(N/F+F)$ in expected supremum.
+
+Meanwhile the third order statistics on different rectangles are independent with
+$\Prob(D>t)\le C_F t^{-3}$ by the singleton mean bound and a union over triples. Each
+parity list in index space can be visited in $O(N+1)$ steps from the origin.
+Apply~\eqref{eq:A2} to these statistics. The bounds are uniform, so taking the supremum
+of the expectations now gives~\eqref{eq:A5}.
+
+\section{Negative costs at selected cells}\label{cells}
+
+Fix $m=24$, $H_m=4(m+2)$, an integer $K>20(H_m+r_0+10)$ and $r_{\rm obs}=4K+2r_0+10$.
+Take an even integer $S_0>100(r_{\rm obs}+r_0)$. Denote by $\mathcal F_z$ all product
+inputs in cells of sup index distance at most $r_{\rm obs}$ from $z$.
+
+\paragraph{A chain of box minima.}
+
+At the southwest and northeast corners of the side-$S_0$ square centered at $z$ take
+canonical road intersections $p_z,q_z$ with horizontal labels. Let $T_z$ minimize raw
+cost between them in the finite bond graph of the square enlarged by two on each side.
+The bottom and right roads provide a competitor consisting of parts of finitely many
+integrable periods. Define
+\[
+ F_z=\beta^{-1}\E[T_z-n\lambda_n h(q_z-p_z)\mid\mathcal F_z],
+ \qquad Y_z=(-F_z)_+ .
+\]
+
+On each translate of $S_0\Z^2$ the $Y_z$ are i.i.d.\ by the disjoint observation windows.
+We check the chain hypothesis of~\eqref{eq:A5}. Fix the translate and the search square.
+First specify exterior southwest and northeast grid corners at least one spacing beyond
+the square, with the horizontal label at their canonical intersections. For each possible
+chain prescribe the connecting journeys between these corners and the successive boxes,
+moving horizontally then vertically on the perimeter grid. Use canonical turns. Nonzero
+legs are forward by tracking, since successive boxes have a free spacing in both
+coordinates.
+
+Reveal just the central inputs on the translate. Choose a maximizing chain from these
+observations in fixed relative order at ties, omitting zeros. No box optimizer is
+included in the conditioning. Each box cost, including its endpoints, uses no other
+revealed center. Its conditional normalized mean given all the observations is therefore
+still $F_z$. The grid of perimeter roads misses every revealed center even with its input
+padding. For each \emph{fixed} pair of corners the connecting cost is independent of the
+observations. Its unconditional mean $Q_n$ is at most $(d'+6)\beta$ for nominal length
+$d'$. Indeed the endpoint rules are translates, so their potential difference has mean
+zero, and the covering periods bound the defect by~\eqref{eq:13}--\eqref{eq:14}.
+Independence gives the same conditional mean for the cost. We can now evaluate these
+bounds at the selected chain.
+
+Join the actual box minimizers by these journeys. Both the total nominal length of the
+connections and their number are $O_{S_0}(L+1)$. The conditional mean excess of the whole
+path, divided by $\beta$, is at most
+\[
+ C_{S_0}(L+1)-\sum_{z\text{ on the chain}}Y_z .
+\]
+After removing the conditioning, the mean excess is nonnegative by~\eqref{eq:13} at the
+two fixed exterior corner rules. This proves the chain bound. At fixed search size all
+choices are among finitely many integrable costs.
+
+\paragraph{From a central walk to a box crossing.}
+
+Consider a central walk $\gamma$ inside $z+[-3K,3K]^2$ connecting vertex occurrences
+$x,x'$ of grid roads $W,W'$. Use reference occurrences $x_0,x'_0$ on the same roads
+within three nominal units of the respective cuts. Use either the longitudinal center of
+the cut cell or a prescribed row center as in~\eqref{eq:20}. Write $H(\gamma)$ for the
+expression~\eqref{eq:20} on these roads with these references, even for roads of
+different orientations. For a road $W$ let
+\[
+ U_{z,W}=\beta^{-1}\E\left[
+ \sum_{|i-z_\parallel|\le S_0/2+4}|C_{W,i}|\ \middle|\ \mathcal F_z\right],
+\]
+where $z_\parallel$ is its longitudinal coordinate and $C_{W,i}$ is the complete
+corrected period in~\eqref{eq:18}. Its mean is at most $C S_0$ and it reads only the
+inputs of $W$ in $\mathcal F_z$. Simultaneously for all such walks,
+\begin{equation}\label{eq:A6}
+ (H(\gamma)/\beta)_-\le Y_z+U_{z,W}+U_{z,W'}+C S_0 .
+\end{equation}
+
+To justify the order of conditioning in~\eqref{eq:A6}, first fix the endpoint roads, both
+occurrence labels, both reference data and a finite central step word. Hold $\mathcal
+F_z$ fixed and integrate in the remaining product coordinates. Admissibility of these
+central records and the value $H(\gamma)$ are determined by $\mathcal F_z$, by the choice
+of $r_{\rm obs}$. We use the inequality on the event where the prescribed data are
+admissible.
+
+Let $a',b'$ be the entrance and exit meetings of the two roads with the perimeter. Extend
+from $p_z$ along the entering side to $a'$, then along $W$ to $x$. After $\gamma$ go
+along $W'$ to $b'$ and along the exiting side to $q_z$. For a vertical road use the
+bottom side for entry or the top for exit, and for a horizontal road use the left or
+right side, respectively. These actual trips are forward by the central margin. The
+corrected cost between the two meetings, with the road labels on the inside, is exactly
+\[
+ C_W(a',x_0)+H(\gamma)+C_{W'}(x'_0,b').
+\]
+The reference arms telescope even if a reference is passed in reverse in this expression.
+The two added terms have conditional absolute means bounded by $\beta U_{z,W}$ and $\beta
+U_{z,W'}$ by~\eqref{eq:18}. The perimeter intervals and the switches there read no
+observed input. Their conditional absolute means sum to $O(S_0\beta)$ by~\eqref{eq:18}
+and the switch estimate. The two exterior gauges have equal conditional means by locality
+and translation. Comparing the extended path to $T_z$ and integrating therefore gives
+\[
+ F_z\le H(\gamma)/\beta+U_{z,W}+U_{z,W'}+C S_0 .
+\]
+This implies~\eqref{eq:A6}. There are finitely many possible roads in the central window
+and countably many indices of occurrences, reference labels and finite words. Intersect
+the corresponding full-measure sets first. We may then choose a minimizing walk or a wall
+from the observations, even with $W=W'$.
+
+For a link at phase zero take the cell of the nominal left row center. Its whole band is
+central, and its two prescribed walls have the preceding mean bounds. The singleton chain
+estimate controls $\E Y_z$. Translations give the first bound of~\eqref{eq:21} at every
+phase. The constant is uniform since $S_0$ and the corrected period and switch bounds
+were available before $s$.
+
+\paragraph{Choosing walls at cuts.} Let $a_n=\beta+n^\xi$. At a mark in cell $b$, use the
+integer lower corner of $b$ for all grid coordinates of the cell. Test, for each signed
+coordinate $v_0=\pm\xi_1,\pm\xi_2$, the $m$ parallel roads at $v_0=v_0(b)-4j$, $1\le j\le
+m$. Score such a road by
+\[
+ \max_{|z-b|_\infty\le4K}U_{z,W}
+ +a_n^{-1}\left(\sup|\psi_W(t)|+\sup |Q_n(t,t')|\right),
+\]
+where the suprema extend over the longitudinal window of radius $H_m+6$ about
+$b_\parallel$. Choose a minimizing wall for each sign and take $E_b$ to be the largest of
+the four minima. Each score reads only the corresponding prepared road inputs. The $m$
+scores on a given side are independent, each with bounded mean by~\eqref{eq:19} and the
+bound for $U$. Thus
+\begin{equation}\label{eq:A7}
+ \Prob(E_b>t)\le C_{K,S_0,s}\min(1,t^{-24}).
+\end{equation}
+
+This is a local field. In particular all $E_b$ within $3K$ of $z$ have inputs within
+$7K+r_{\rm obs}+H_m+r_0+12<S_0/2-1$ of $z$.
+
+Place marks along a continuous lattice walk by successive first exits to sup distance $K$
+in grid coordinates. At each full mark take the terminal arc since its last preceding
+visit to the boundary of the radius-$H_m$ square centered there. It lies after the
+preceding mark. Choose the sign where the signed coordinate advanced $H_m$ from that
+boundary to the mark, taking the first at ties. The corresponding selected wall separates
+those two locations. Indeed its nominal coordinate is between 4 and $4m$ behind the cell
+corner, and the cell error is at most one.
+
+A proper tracked wall crosses a rectangle along its strip between transverse faces beyond
+the entire square. The arc crosses that strip, hence meets the wall at a vertex by planar
+separation (for a common edge take its entry endpoint). Cut there and keep one occurrence
+label.
+
+Consecutive cuts have distance between $K-2H_m$ and $K+2H_m$. The intermediate path lies
+in the $3K$ window of the first cut cell, as do the two mark cells. Both a row datum
+allowed in~\eqref{eq:20} and the cell datum then satisfy
+\begin{equation}\label{eq:A8}
+ |\widetilde\psi(x)|\le a_n E_b,\qquad
+ \widetilde\psi(x)=\psi_W(x_0)+Q_n(x_0,x),
+\end{equation}
+with signed road travel. This follows from the score, including all occurrences in the
+window. The score also bounds the corresponding $U$ in~\eqref{eq:A6}.
+
+\section{A long comparison path}\label{long}
+
+Fix the orientation toward $P$. For each $n$ take a deterministic integer $N=N(n)\ge
+n^2$, as large as needed, and use~\eqref{eq:11} to go from zero to a nearest scaled
+vertex to $NP$. For each fixed $n$, as $N\to\infty$ the cost divided by $N$ converges to
+$n$ in $L^1$, so the excess divided by $N$ tends to $1/(2n)$. Choose $N$ before observing
+any weights so that with probability at least $1-1/n$ the path has $|Q_n|\le N/n$. The
+simple path has a deterministic upper bound $O(nN)$ on its length. No upper bound on $N$
+will be needed.
+
+In addition to the $K$ marks and chosen cuts, use successive first exits at a small fixed
+radius $\rho$ in grid coordinates for a fine polygon, including the last remainder. For
+both partitions, in a fixed enlargement of each starting cell mark a failure if a
+confined vertex walk beats its norm cost by more than $n^\xi$. Choose the enlargement
+radius $O(K)$ to cover all pieces, the two end fragments and an edge of padding. This is
+finite-range with probability $p_n$ smaller than any negative power by
+Section~\ref{passage}. In an unmarked cell every such piece, including fractional edges,
+costs at least its norm cost minus $e_n=n^\xi+2\max_i\mu(e_i)$.
+
+The lists of starting cells in both partitions can be visited from zero in $O(N)$ index
+steps. Each full exit uses at least $c\rho n$ or $cKn$ steps, and consecutive locations
+have bounded separation. A cell with its one-edge padding meets $O(n^2)$ bonds. By
+simplicity each is used at most once, and for large $n$ an edge cannot contain two
+consecutive fine exits. This gives at most $C n^2$ starts of either list per cell. Each
+failure costs at most $C_K n$ in a lower bound by nonnegativity. Hence all failure
+losses, also on any sublist, are bounded by
+\[
+ J_n^*=C_K n^3\max_{|\pi|\le C N}\sum_{z\in\pi}\ind_{\{z\text{ failed}\}},
+\]
+counting each cell once. By~\eqref{eq:A1}, $\E J_n^*/N=o(1)$. Restrict to an event of
+probability $1-o(1)$ where $J_n^*=o(N)$ and the initial excess bound holds. Here and
+below such little-oh bounds on high-probability events can use deterministic tolerances
+tending to zero by Markov's inequality. They are uniform in~\eqref{eq:15} at the fixed
+geometric choices.
+
+\paragraph{Fine increments.} Write $z_i$ for the increments of the fine polygon in scaled
+physical space. The lower bounds give
+\[
+ n\sum_i\mu(z_i)\le nN+O(1)+N/n+O(N/\rho+1)e_n+J_n^* .
+\]
+
+The endpoint gives the reverse norm bound $\sum_i\mu(z_i)\ge N-O(1/n)$. Consequently,
+outside any fixed relative neighborhood of $P$ on the norm sphere, the increments have
+total norm mass $o(N)$. Indeed weight each nonzero $z_i/\mu(z_i)$ by its share of the
+total mass. The barycenter tends to $P$. If mass at least $\epsilon$ stayed in a closed
+subset $F$ missing $P$, the barycenter would belong to
+$\epsilon\operatorname{conv}F+(1-\epsilon)B_\mu$, compact and missing $P$ by extremality.
+Each full fine exit has norm at least $c\rho$, so the number of exceptional intervals is
+$o(N)$.
+
+\paragraph{Coarse order and discarded costs.} Denote consecutive actual cuts of
+Section~\ref{cells} by $x_i$ and the walks between them by $\gamma_i$. There are
+$O(N/K+1)$ of these pieces. The two end fragments have diameter $O(K)$ and $Q_n\ge-C_K n$
+apiece. Choose closed pointed cones
+\[
+ \Cone\setminus\{0\}\subset\operatorname{int}\Cone_1,\qquad
+ \Cone_1\setminus\{0\}\subset\operatorname{int}\Cone_2
+\]
+fixed in advance and arbitrarily close to $\Cone$. Call a piece bad if its displacement
+lies outside $\Cone_1$, with bad index set $\mathcal B$. On the compact displacement
+annulus for such pieces $\mu-h$ has a strictly positive lower bound (use the complement
+of the interior). For some $c_*>0$, every sublist $I$ satisfies
+\begin{equation}\label{eq:A9}
+ \sum_{i\in I}Q_n(\gamma_i)\ge c_* n |I\cap \mathcal B|-e_n|I|-J_n^*.
+\end{equation}
+
+Here $\mu-\lambda_nh\ge0$ everywhere and converges uniformly on the annulus to $\mu-h$.
+With all the pieces this shows $|\mathcal B|=o(N)$.
+
+With the cones and grid fixed, the deterministic matrix $E$ has as columns in grid
+coordinates the boundary vectors of $\Cone_2$ normalized by $h=1$, the first near $P$,
+the second near $Q$. Consider each of the two coordinates of the cut walk in this basis.
+In a scalar walk $p_0,\ldots,p_m$ give step $i$ the interval
+\[
+ (\max_{j\le i}p_j,\ \min(p_m,p_{i+1})]
+\]
+if nonempty. The intervals partition $(p_0,p_m]$ when the net increase is positive. Thus
+the total positive motion not assigned is at most the total negative motion. A good piece
+advances at least $\kappa K$ in both coordinates for some $\kappa>0$ depending on the
+cones. All steps have size at most $CK$. Discard the bad pieces and every good one not
+assigned at least half its advance in both coordinates. The discarded set $R'$ has size
+at most $C_{\rm rem}|\mathcal B|$ since only bad pieces can move negatively.
+
+For a retained start the two left ends of the assigned intervals give an ordered
+representative within $O(K)$ of the start. The sum of the assigned lengths is at least
+half the $h$-advance, by the normalization of the columns of $E$. The coordinate sum of
+successive representatives thus grows by at least $cK$ per retained step, since $h$ is
+uniformly positive on unit directions in the slightly enlarged cone. The representatives
+stay coordinatewise between the initial and terminal cuts.
+
+Hence the retained start cells $z$ obey~\eqref{eq:A4}, with bounded multiplicity, and
+with any preassigned $\delta>0$ by taking $\Cone_2$ close enough to $\Cone$ so that the
+second coordinate of $P$ is below $\delta$. The constants in~\eqref{eq:A4} and the
+multiplicity bound are uniform in the narrowing, since the coordinate maps stay in a
+compact family and the bound on the sum uses $h$, independent of $\kappa$. Cells within
+bounded distance of the corresponding retained starts, one or a bounded number per start,
+have bounded multiplicities as well.
+
+\paragraph{The cost of discarding pieces.}
+
+Give each original cut one common permitted datum for both incident pieces, to be chosen
+later. For $c_i=H(\gamma_i)/\beta$, cancellation in~\eqref{eq:18} and~\eqref{eq:20} gives
+\[
+ \beta c_i=Q_n(\gamma_i)+\widetilde\psi(x_i)-\widetilde\psi(x_{i+1}).
+\]
+
+In the retained sum there are at most $2|R'|+2$ uncanceled cut occurrences. Their mark
+cells have bounded multiplicities by the preceding paragraph. Choose $\lambda>0$ so small
+that $2\lambda C_{\rm rem}<c_*/2$. Bound each term of~\eqref{eq:A8} with $a_n
+E_b\le\lambda n$ by $\lambda n$. The expected sum of the remaining upper bounds, divided
+by $\beta N$, is at most
+\begin{equation}\label{eq:A10}
+ C\,\frac{a_n}{\beta}\left(\frac{\lambda n}{a_n}\right)^{1-24/2}=o(1)
+\end{equation}
+by~\eqref{eq:A2} and~\eqref{eq:A7} with a supremum over all cell lists of length $O(N)$
+and the indicated multiplicity. Indeed for $\beta\ge n^\xi$ use $a_n/\beta\le2$ and
+$a_n=o(n)$. Otherwise the bound is $O(n^{1-12(1-\xi)})=O(n^{-1/5})$. Thus on a further
+event of probability $1-o(1)$, uniformly over the choices of data,
+\begin{equation}\label{eq:A11}
+ |R'|=o(N),\qquad \sum_{i\notin R'}c_i\le o(N).
+\end{equation}
+
+To verify the second assertion, subtract~\eqref{eq:A9} for $R'$ from the total excess
+bound plus the two end allowances. The term $(e_n+2\lambda n)|R'|$ is absorbed by $c_*
+n|\mathcal B|$. The remaining $O_K(n)+N/n+J_n^*$ is $o(N)$, and~\eqref{eq:A10} handles
+the rest after division by $\beta$.
+
+\section{From the comparison path to a typical row}\label{typical}
+
+\paragraph{Extraction.} We show that for any sufficiently small $\eta>0$ the retained
+pieces, except for at most $(C_K\eta+o(1))N$ irregular ones, split into bounded numbers
+of admissible links in distinct increasing columns. The row-index variation, counting the
+jump from zero, and omitted column count are each at most $(C_K\eta+o(1))N$.
+
+Choose $v$ close to $P$ and the neighborhood of $P$ in the fine-increment argument so
+that every nonexceptional increment satisfies
+\[
+ u\ge0,\qquad |y|\le\epsilon_f u\le\eta\sigma\mu(z)/2,\qquad
+ \kappa_f=s+d\epsilon_f\le1/2 .
+\]
+
+This is possible because $y(P)\to0$ as $v\to P$. Fix $\rho$ with $12\rho<H_m$,
+$\rho<\sigma/100$, $2(1+s)\rho<s/500$ and $2r+4d\rho<s/20$. These choices precede $n,N$.
+The total variation in $y$ of the fine polygon is at most $\eta\sigma N+o(N)$. Start on
+row zero. Keep the row until the polygon reaches distance $s/200$ from its height, then
+switch to a nearest row. Each change consumes at least $s/200-\sigma/2$ in variation.
+Each jump is at most $s/(200\sigma)+1/2$ in row indices. Thus the row-index variation and
+number of changes are $O(\eta N)+o(N)$ at fixed $s$.
+
+On an arc meeting only good fine intervals the polygonal increments satisfy
+$\Delta\xi_1\ge0$, $|\Delta\xi_2|\le\kappa_f\Delta\xi_1$, also for partial polygonal
+intervals. The actual trace is within $2\rho$ in grid coordinates of the polygon. Hence
+every ordered pair of points on this arc satisfies
+\begin{equation}\label{eq:A12}
+ \Delta\xi_1\ge-4\rho,\qquad
+ |\Delta\xi_2|\le\kappa_f\Delta\xi_1+4(1+\kappa_f)\rho .
+\end{equation}
+
+For a terminal arc of Section~\ref{cells} with such intervals, the coordinate realizing
+distance $H_m$ must therefore be positive $\xi_1$, since
+$4(1+\kappa_f)\rho/(1-\kappa_f)\le12\rho<H_m$. The cut is on a $B$-wall.
+
+On the original list, flag pieces meeting a row change or an exceptional fine interval,
+or incident to a terminal arc meeting such an interval. Use closed time intervals. A
+change touches at most two pieces. A fine interval has trace diameter at most $2\rho$,
+and cannot contain two consecutive cuts or two consecutive marks. It therefore meets at
+most two pieces and at most two terminal arcs. The number flagged is $O_K(\eta N)+o(N)$.
+
+Each unflagged piece stays in one row band since $s/200+2(1+s)\rho<s/50$. Its abscissa
+increases by at least $K-2H_m$ in grid coordinates by~\eqref{eq:A12} and the cut
+separation, with drawdown at most $4d\rho$ in $u$. Its two cuts are on $B$-walls of
+increasing indices.
+
+Split at first meetings of the successive intermediate walls, retaining a single common
+occurrence at each split. Crossings are forced by planarity before the far side of each
+strip. Even on the last segment ending at the original cut, the maximal overshoot is at
+most $2r+4d\rho<s/20$ by the drawdown bound. The earlier end bound follows the same way.
+This gives at most $m_*=\lceil2K\rceil+3$ links per piece, each satisfying~\eqref{eq:7}
+translated to its own column. If a geometric meeting occurs inside a shared edge, use the
+first common vertex, with the one-step rounding error absorbed by the strict margins.
+
+Round $\xi_1$ at every cut to the nearest integer, which is the wall index at each
+$B$-cut. Form an integer walk starting at zero and ending at the rounded $\xi_1$ of the
+final comparison endpoint, say $j_n\asymp N$. Use all the unit advances for unflagged
+retained pieces and a single jump for every other piece and each end fragment. The sum of
+absolute jump sizes is $O_K(\eta N)+o(N)$.
+
+Apply the scalar interval rule of Section~\ref{long}. Keep a unit step if it first
+reaches a new level between 1 and $j_n$. If the total negative and positive jump
+magnitudes are $D_-$ and $D_+$, at most $D_-$ unit steps fail this test and at most $D_+$
+levels are missed by successful steps. Reject a whole piece if it contains a failed step.
+This loses at most $m_*$ further links per failure. The flagged retained pieces and these
+rejected retained pieces are the irregular ones. The other pieces give the promised
+ordered columns, and their rows form a subsequence of the row process. Extend across
+omissions by holding a row, using the first retained row at the beginning.
+
+Choose a datum at every original cut now. If incident to a retained regular piece, use
+its row center. Two such requests agree because a change at the cut would have flagged
+both pieces. Otherwise use the cell reference. This assignment works for removed and
+irregular neighbors too, so~\eqref{eq:A11} still applies. For a regular piece the
+intermediate reference arms cancel in the sum of~\eqref{eq:20}. Thus the sum of its
+normalized minima $X_{j,k}/\beta$ is at most $c_i$.
+
+\paragraph{Controlling the clipped sum.} By~\eqref{eq:A6} and the cut scores, every
+retained piece starting in cell $z$ has
+\[
+ (c_i)_-\le J_z=Y_z+C S_0+2\sum_{|b-z|_\infty\le3K}E_b .
+\]
+
+On each translate of $S_0\Z^2$ these variables are i.i.d.\ by the input radius in
+Section~\ref{cells} and translation invariance. They satisfy the chain hypothesis
+of~\eqref{eq:A5} by the result for $Y_z$ and~\eqref{eq:A2} applied to the local sum with
+tail~\eqref{eq:A7}, since increasing chains in a square can be visited in $O(L+1)$ steps
+from its lower left vicinity. Consequently for every $\varepsilon>0$ one can arrange
+\begin{equation}\label{eq:A13}
+ \sup_{E\in\mathcal K}\E\left[\sup_{\pi\in\law_E}\sum_{z\in\pi} J_z\ind_{\{J_z>T\}}\right]
+ \le\varepsilon N
+\end{equation}
+for all large $n$, where $\law_E$ now allows sites on all the translates
+in~\eqref{eq:A4}. Indeed split any list by translate, sum~\eqref{eq:A5} over the finitely
+many translates and take $F$ large first, then $T$ large, with $\delta\le F^{-2}$. The
+coordinate errors and multiplicities in Section~\ref{long} are uniform as the cones
+narrow. In~\eqref{eq:A13} each expectation is for a fixed deterministic basis and fixed
+road rules. Only the list is selected inside that expectation.
+
+Put $Q_0=m_*+1$. For a regular piece and any $M\ge T$, the sum of $W_M$ on its at most
+$m_*$ normalized links is at most $\max(c_i,-2M)$. If no lower clipping occurs only upper
+truncations are made. If one lower clipping occurs, the other at most $m_*-1$ terms are
+each at most $M$. Hence the sum after averaging over cutoffs is bounded by
+$c_i+J_z\ind_{\{J_z>T\}}$. For an irregular piece the empty sum satisfies the same bound
+with $2T$ added. Therefore, on the event of~\eqref{eq:A11}, the total observed $W$-sum is
+bounded above by $o(N)$ plus the random list supremum for the prescribed $E$
+in~\eqref{eq:A13} and $2T$ times the irregular count.
+
+\paragraph{Averaging the selected links.}
+At fixed $T,J$ the field $V_{j,k}=W(X_{j,k}/\beta)$ is bounded by $Q_0 2^{J-1}T$ and
+local, with averaged mean $\bar v=\E W(X/\beta)$ by Section~\ref{links}. There are
+uniform $0<c_-<c_+$ such that the deterministic column count $j_n$ lies between $c_-N$
+and $c_+N$. Apply~\eqref{eq:A3} with length $j_n$ and tolerance $\varepsilon/c_+$. Let
+$\theta>0$ be its allowed fraction for omissions and row variation, decreasing it to at
+most $1/2$ if necessary. Choose the extraction tolerance $\eta$ so that
+\[
+ C_K\eta<\tfrac12 c_-\theta,\qquad 2TC_K\eta<\varepsilon .
+\]
+Then for all large $n$ the allowed budget $\theta$ strictly exceeds
+$(C_K\eta+o(1))N/j_n$. This covers \emph{both} the omission count and the total row
+variation including its initial jump.
+
+On the good event the number $m_{\rm link}$ of selected links is at least $cN$, where
+$c=c_-/2$. Set the count and the observed sum to zero off that event. The absolute
+discrepancy in~\eqref{eq:A3} bounds the error for these choices before taking
+expectations. Together with~\eqref{eq:A11} and~\eqref{eq:A13} this gives
+\[
+ \bar v\,\E m_{\rm link}\le
+ (2\varepsilon+2TC_K\eta+o(1))N,\qquad
+ \E m_{\rm link}\ge(c-o(1))N.
+\]
+
+Choose $\varepsilon<c\zeta/10$, then the parameters of~\eqref{eq:A13}, which set
+$T_{\min}$. For fixed $T\ge T_{\min}$ and $J$ take $\theta,\eta$ in the order just given.
+Take the cones and directions as required in Sections~\ref{long}--\ref{typical}, then the
+divisibility progression, then $n$ large. The bounds on exceptional probabilities are
+uniform in the sense stated after~\eqref{eq:15}. If $\bar v>0$, division by the lower
+bound on $\E m_{\rm link}$ gives $\bar v\le\zeta$ for large $n$. This inequality is
+automatic if $\bar v\le0$. The last estimate of~\eqref{eq:21} follows from
+$\min(x_+,T)\le W(x)+x_-$. Taking common structural bounds and the smaller direction
+tolerances for the two orientations completes the proof of Proposition~\ref{bounded}.
+\hfill$\square$
+
+\clearpage
+\paragraph{Scope of verification.}
+The proof of Theorem~\ref{main} is analytic. The companion Python
+script checks finite examples of the constructions and inequalities.
+The probabilistic limits, uniform bounds and iteration are proved in
+the text. No formal verification of the classification is claimed.
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{ADH}
+\small
+\setlength{\itemsep}{.45em}
+\bibitem[FC]{FC}
+S. Armstrong (contributor).
+\href{https://hexagonmath.org/2612.02098}{Fluctuations and curvature in planar first-passage percolation}.
+Hexagon preprint 2612.02098 (2026).
+See Theorem~A and the accompanying
+\href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/963cdb40fa18cdf38e3c0b30d5dfa6d30d15770d/lean/Comparator/Landscape/Challenge.lean\#L276-L295}{challenge statement}
+and
+\href{https://github.com/scottnarmstrong/FPP-fluctuations/blob/963cdb40fa18cdf38e3c0b30d5dfa6d30d15770d/lean/Comparator/Landscape/Solution.lean\#L463-L488}{solution}.
+
+\bibitem[AB]{AB}
+S. Armstrong and A. Bou-Rabee.
+\href{https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf}{Geodesics and the limit shape in planar first-passage percolation}.
+Preprint (2026), Part~V, pp.~74--116.
+
+\bibitem[AD]{AD}
+A. Auffinger and M. Damron.
+\href{https://doi.org/10.1007/s00440-012-0425-4}{Differentiability at the edge of the percolation cone and related results in first-passage percolation}.
+\emph{Probab. Theory Related Fields} \textbf{156} (2013), no.~1--2, 193--227.
+
+\bibitem[ADH]{ADH}
+A. Auffinger, M. Damron and J. Hanson.
+\href{https://doi.org/10.1090/ulect/068}{\emph{50 Years of First-Passage Percolation}}.
+University Lecture Series 68, American Mathematical Society, Providence, RI, 2017.
+Numbering follows the \href{https://arxiv.org/abs/1511.03262v2}{online text}.
+
+\bibitem[BK]{BK}
+J. van den Berg and H. Kesten.
+\href{https://doi.org/10.2307/3213860}{Inequalities with applications to percolation and reliability}.
+\emph{J. Appl. Probab.} \textbf{22} (1985), no.~3, 556--569.
+
+\bibitem[CD]{CD}
+J. T. Cox and R. Durrett.
+\href{https://doi.org/10.1214/aop/1176994364}{Some limit theorems for percolation processes with necessary and sufficient conditions}.
+\emph{Ann. Probab.} \textbf{9} (1981), no.~4, 583--603.
+
+\bibitem[D]{D}
+R. Durrett.
+\href{https://doi.org/10.1214/aop/1176993140}{Oriented percolation in two dimensions}.
+\emph{Ann. Probab.} \textbf{12} (1984), no.~4, 999--1040.
+
+\bibitem[DL]{DL}
+R. Durrett and T. M. Liggett.
+\href{https://doi.org/10.1214/aop/1176994460}{The shape of the limit set in Richardson's growth model}.
+\emph{Ann. Probab.} \textbf{9} (1981), no.~2, 186--193.
+
+\bibitem[M]{M}
+R. Marchand.
+\href{https://doi.org/10.1214/aoap/1031863179}{Strict inequalities for the time constant in first passage percolation}.
+\emph{Ann. Appl. Probab.} \textbf{12} (2002), no.~3, 1001--1038.
+
+\bibitem[O]{O}
+OpenAI.
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Strict-convexity-and-differentiability-of-the-planar-exponential-first-passage-limit-shape-September-24-2026/main.pdf}{Strict convexity and differentiability of the planar exponential first-passage limit shape}.
+Preprint, September 24, 2026.
+
+\bibitem[Sh]{Sh}
+J. M. Shunia.
+\href{https://hexagonmath.org/2612.00567}{Strict convexity of planar first-passage shapes for absolutely continuous laws}.
+Hexagon preprint 2612.00567 (2026).
+
+\bibitem[ZY]{ZY}
+Y. Zhang and Y. Yang.
+\href{https://hexagonmath.org/2612.05026}{Which planar first-passage shapes occur? A characterization by boundary normals}.
+Hexagon preprint 2612.05026 (2026).
+\end{thebibliography}
+\end{document}

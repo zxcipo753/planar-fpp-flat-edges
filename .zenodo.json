@@ -1,0 +1,31 @@
+{
+  "title": "Complete classification of flat edges of the planar first-passage percolation limit shape",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "v1.0.0",
+  "publication_date": "2026-12-26",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>We characterize all nontrivial boundary segments of the limit shape for undirected first-passage percolation on the square lattice. The edge times are independent, identically distributed, finite and nonnegative. The mass at zero is less than one half, and the minimum of four independent edge times has finite second moment.</p><p>A flat edge occurs exactly when the minimum of the support is positive and its mass exceeds the oriented bond percolation threshold. Every maximal segment then comes from the oriented percolation cone or one of its reflections. At the threshold the limit shape is strictly convex. The proof compares two constrained crossings by changing the weights in small rectangles. This permits a strict saving even when a minimizing crossing uses only minimum-time edges.</p>",
+  "language": "eng",
+  "keywords": [
+    "first-passage percolation",
+    "time constant",
+    "limit shape",
+    "flat edges",
+    "strict convexity",
+    "oriented percolation"
+  ],
+  "license": "mit",
+  "access_right": "open"
+}
