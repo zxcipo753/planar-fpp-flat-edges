@@ -1,8 +1,8 @@
 {
-  "title": "Complete classification of flat edges of the planar first-passage percolation limit shape",
+  "title": "Flat edges, facets and supporting planes in periodic first-passage percolation",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "v1.0.0",
+  "version": "2.0.0",
   "publication_date": "2026-12-26",
   "creators": [
     {
@@ -16,16 +16,25 @@
       "affiliations": []
     }
   ],
-  "description": "<p>We characterize all nontrivial boundary segments of the limit shape for undirected first-passage percolation on the square lattice. The edge times are independent, identically distributed, finite and nonnegative. The mass at zero is less than one half, and the minimum of four independent edge times has finite second moment.</p><p>A flat edge occurs exactly when the minimum of the support is positive and its mass exceeds the oriented bond percolation threshold. Every maximal segment then comes from the oriented percolation cone or one of its reflections. At the threshold the limit shape is strictly convex. The proof compares two constrained crossings by changing the weights in small rectangles. This permits a strict saving even when a minimizing crossing uses only minimum-time edges.</p>",
+  "description": "<p>We study first-passage percolation on periodic graphs with independent, identically distributed finite nonnegative edge times and subcritical mass at zero. The norm is defined by convergence in probability without any upper moment assumption. Each facet of its unit ball is the convex hull of its contacts with the lower bound given by graph distance. For proper periodic plane embeddings we identify every maximal flat edge and prove continuous differentiability of the boundary for nonconstant laws.</p><p>On the nearest-neighbor lattice in dimension d at least two, after scaling a positive support minimum to one, the supporting forms at every contact are exactly those of the ℓ<sup>1</sup> norm. Every facet is a reflected section of the coordinate simplex. At the oriented bond threshold for positive coordinate steps there is one contact per orthant and no facet in dimension two and in every dimension at least eight. An explicit criterion separates the two remaining alternatives in dimensions three through seven. Counting pairs of paths with distinct midpoints gives the expansion dπ<sub>d</sub> = 1 + 1/(2d<sup>2</sup>) + O(d<sup>−3</sup>) for the oriented threshold.</p>",
   "language": "eng",
   "keywords": [
     "first-passage percolation",
     "time constant",
     "limit shape",
     "flat edges",
-    "strict convexity",
-    "oriented percolation"
+    "facets",
+    "oriented percolation",
+    "periodic graphs",
+    "critical probability"
   ],
   "license": "mit",
-  "access_right": "open"
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/planar-fpp-flat-edges",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
 }

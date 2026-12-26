@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying mathematical preprint."
-title: "Complete classification of flat edges of the planar first-passage percolation limit shape"
+title: "Flat edges, facets and supporting planes in periodic first-passage percolation"
 authors:
   - family-names: Wu
     given-names: Peiwei
@@ -14,20 +14,27 @@ contact:
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
     orcid: "https://orcid.org/0009-0009-2486-2485"
-version: "v1.0.0"
+version: "2.0.0"
 date-released: "2026-12-26"
 license: MIT
+repository-code: "https://github.com/zxcipo753/planar-fpp-flat-edges"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25650424"
+    description: "Zenodo concept DOI for the series, covering all releases."
 keywords:
   - first-passage percolation
   - time constant
   - limit shape
   - flat edges
-  - strict convexity
+  - facets
   - oriented percolation
+  - periodic graphs
+  - critical probability
 preferred-citation:
   type: unpublished
   status: preprint
-  title: "Complete classification of flat edges of the planar first-passage percolation limit shape"
+  title: "Flat edges, facets and supporting planes in periodic first-passage percolation"
   authors:
     - family-names: Wu
       given-names: Peiwei
@@ -39,6 +46,7 @@ preferred-citation:
   year: 2026
   month: 12
   date-released: "2026-12-26"
-  version: "v1.0.0"
+  version: "2.0.0"
   license: MIT
+  url: "https://github.com/zxcipo753/planar-fpp-flat-edges"
   filename: main.pdf
